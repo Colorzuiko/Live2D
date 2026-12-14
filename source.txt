@@ -1,0 +1,5 @@
+Zuiko Studio
+Source: https://github.com/Colorzuiko/Live2D/tree/3cb2677f995acdc2cb4e9175d0cf18e7ce2fc29e
+Based on https://github.com/Misakago/langcore-live2d-studio
+Code: AGPL-3.0 (LICENSE)
+See ASSETS_LICENSE.md for upstream artwork and MediaPipe notices.
