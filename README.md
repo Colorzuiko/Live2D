@@ -1,5 +1,7 @@
 # Zuiko Live2D Studio
 
+**[直接在瀏覽器體驗 Zuiko](https://colorzuiko.github.io/Live2D/)**　使用支援 WebGL2 的瀏覽器。移動游標或在畫面上拖曳即可互動，點選「展示」可觀看自動演出。只有使用面捕或音捕時才需要攝影機或麥克風權限。
+
 Zuiko 是以 47 個透明圖層組成的互動角色。工作台在瀏覽器以 WebGL2 變形、合成圖層，支援游標跟隨、鏡頭面捕、語音嘴型及手動調整。左上角可切換 Zuiko 和原版 LangCore 角色。
 
 ![Zuiko 工作台桌面預覽](docs/zuiko-desktop.png)
@@ -14,6 +16,10 @@ npm run dev -- --host 127.0.0.1
 ```
 
 執行 `npm run build` 可產生 `dist/`，再用 `npm run preview -- --host 127.0.0.1` 預覽。macOS 使用者完成建置後，也可在已安裝 Python 3 的環境下雙擊 `Zuiko Studio.command` 開啟本機工作台。
+
+## GitHub Pages 部署
+
+網站從 `gh-pages` 分支的根目錄發布。更新網站時，在 `main` 的乾淨工作目錄執行 `npm ci` 和 `npm run build`，將 `dist/` 的內容放在部署分支根目錄，保留空白的 `.nojekyll` 檔案。Vite 使用相對路徑，讓模型、貼圖和面捕檔案從 `/Live2D/` 載入。
 
 ## 操作
 

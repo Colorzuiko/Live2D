@@ -5,7 +5,7 @@ import { useI18n } from '../i18n/translations';
 export const LANGCORE_CN_URL = 'https://langcore.cn/?s=misaka';
 export const NOUMI_GLOBAL_URL = 'https://noumi.ai/?s=misaka';
 export const X_POST_URL = 'https://x.com/misakagogogo/status/2130546112713179347';
-export const GITHUB_REPO_URL = 'https://github.com/Misakago/langcore-live2d-studio';
+export const GITHUB_REPO_URL = 'https://github.com/Colorzuiko/Live2D';
 const GUIDE_DISMISSED_KEY = 'live2d-studio-brand-guide-dismissed';
 
 export const XLogoIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
