@@ -1,0 +1,1074 @@
+{
+  "modelName": "Zuiko",
+  "version": "1.0.0",
+  "canvasWidth": 1752,
+  "canvasHeight": 2336,
+  "headPivot": [
+    0.4994292237442922,
+    0.19777397260273974
+  ],
+  "neckPivot": [
+    0.4994292237442922,
+    0.22731164383561644
+  ],
+  "eyeLCenter": [
+    0.5279680365296804,
+    0.1519691780821918
+  ],
+  "eyeRCenter": [
+    0.4686073059360731,
+    0.15325342465753425
+  ],
+  "mouthCenter": [
+    0.5,
+    0.18664383561643835
+  ],
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发（三段摆锤）",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        0.4994292237442922,
+        0.08647260273972603
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./zuiko/parts/back_hair.png",
+      "bounds": {
+        "x": 696,
+        "y": 115,
+        "w": 352,
+        "h": 389
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "leg_R",
+      "name": "Leg R",
+      "nameZh": "右腿與靴子",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        0.4440639269406393,
+        0.4828767123287671
+      ],
+      "meshCols": 10,
+      "meshRows": 24,
+      "src": "./zuiko/parts/leg_R.png",
+      "bounds": {
+        "x": 676,
+        "y": 1019,
+        "w": 207,
+        "h": 1256
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "leg_L",
+      "name": "Leg L",
+      "nameZh": "左腿與靴子",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        0.5582191780821918,
+        0.4828767123287671
+      ],
+      "meshCols": 10,
+      "meshRows": 24,
+      "src": "./zuiko/parts/leg_L.png",
+      "bounds": {
+        "x": 867,
+        "y": 1018,
+        "w": 215,
+        "h": 1258
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Body Inner",
+      "nameZh": "襯衫與頸部",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        0.4994292237442922,
+        0.3732876712328767
+      ],
+      "meshCols": 16,
+      "meshRows": 56,
+      "src": "./zuiko/parts/body_inner.png",
+      "bounds": {
+        "x": 661,
+        "y": 448,
+        "w": 426,
+        "h": 727
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "下巴投影",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        0.4994292237442922,
+        0.206763698630137
+      ],
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./zuiko/parts/neck_shadow.png",
+      "bounds": {
+        "x": 830,
+        "y": 453,
+        "w": 98,
+        "h": 91
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Skirt Pleated",
+      "nameZh": "迷彩裙",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        0.4994292237442922,
+        0.4023972602739726
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./zuiko/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 621,
+        "y": 871,
+        "w": 510,
+        "h": 401
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Jacket Torso",
+      "nameZh": "腰間外套",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        0.4994292237442922,
+        0.3964041095890411
+      ],
+      "meshCols": 14,
+      "meshRows": 16,
+      "src": "./zuiko/parts/jacket_torso.png",
+      "bounds": {
+        "x": 571,
+        "y": 861,
+        "w": 610,
+        "h": 613
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_knot",
+      "name": "Jacket Knot",
+      "nameZh": "外套繫結與袖口",
+      "group": "accessory",
+      "zIndex": 7,
+      "pivot": [
+        0.4994292237442922,
+        0.4032534246575342
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./zuiko/parts/jacket_knot.png",
+      "bounds": {
+        "x": 732,
+        "y": 893,
+        "w": 274,
+        "h": 331
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_R",
+      "name": "Strap R",
+      "nameZh": "望遠鏡右掛帶",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.4583333333333333,
+        0.2268835616438356
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./zuiko/parts/strap_R.png",
+      "bounds": {
+        "x": 792,
+        "y": 506,
+        "w": 43,
+        "h": 313
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_L",
+      "name": "Strap L",
+      "nameZh": "望遠鏡左掛帶",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        0.5405251141552512,
+        0.2268835616438356
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./zuiko/parts/strap_L.png",
+      "bounds": {
+        "x": 913,
+        "y": 506,
+        "w": 51,
+        "h": 313
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "binoculars",
+      "name": "Binoculars",
+      "nameZh": "望遠鏡",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        0.4994292237442922,
+        0.3369006849315068
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./zuiko/parts/binoculars.png",
+      "bounds": {
+        "x": 784,
+        "y": 746,
+        "w": 180,
+        "h": 162
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Arm R",
+      "nameZh": "右臂與捲袖",
+      "group": "body",
+      "zIndex": 11,
+      "pivot": [
+        0.4006849315068493,
+        0.2534246575342466
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./zuiko/parts/arm_R.png",
+      "bounds": {
+        "x": 554,
+        "y": 546,
+        "w": 195,
+        "h": 754
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Arm L",
+      "nameZh": "左臂與捲袖",
+      "group": "body",
+      "zIndex": 12,
+      "pivot": [
+        0.5981735159817352,
+        0.2534246575342466
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./zuiko/parts/arm_L.png",
+      "bounds": {
+        "x": 1000,
+        "y": 546,
+        "w": 196,
+        "h": 755
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Ear R",
+      "nameZh": "右耳（反视差景深）",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        0.4417808219178082,
+        0.15625
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/ear_R.png",
+      "bounds": {
+        "x": 736,
+        "y": 326,
+        "w": 62,
+        "h": 91
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Ear L",
+      "nameZh": "左耳（反视差景深）",
+      "group": "head",
+      "zIndex": 14,
+      "pivot": [
+        0.557648401826484,
+        0.15625
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/ear_L.png",
+      "bounds": {
+        "x": 954,
+        "y": 326,
+        "w": 62,
+        "h": 91
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "无耳脸部底模（四阶贝塞尔）",
+      "group": "head",
+      "zIndex": 15,
+      "pivot": [
+        0.4994292237442922,
+        0.1952054794520548
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./zuiko/parts/face_base.png",
+      "bounds": {
+        "x": 758,
+        "y": 200,
+        "w": 235,
+        "h": 291
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻尖（高景深视差）",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        0.4977168949771689,
+        0.1720890410958904
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./zuiko/parts/nose.png",
+      "bounds": {
+        "x": 857,
+        "y": 379,
+        "w": 27,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Eye R Sclera",
+      "nameZh": "右眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        0.4671803652968037,
+        0.15368150684931506
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 785,
+        "y": 333,
+        "w": 67,
+        "h": 52
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Eye L Sclera",
+      "nameZh": "左眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        0.5291095890410958,
+        0.152611301369863
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 893,
+        "y": 330,
+        "w": 68,
+        "h": 53
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Eye R Iris",
+      "nameZh": "右眼虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        0.4683219178082192,
+        0.15325342465753425
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./zuiko/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 795,
+        "y": 330,
+        "w": 51,
+        "h": 56
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Eye L Iris",
+      "nameZh": "左眼虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        0.5279680365296804,
+        0.1519691780821918
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./zuiko/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 899,
+        "y": 327,
+        "w": 52,
+        "h": 56
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Eye R Highlight Sub",
+      "nameZh": "右眼青光次高光",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        0.4748858447488584,
+        0.1538955479452055
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 822,
+        "y": 342,
+        "w": 20,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Eye L Highlight Sub",
+      "nameZh": "左眼青光次高光",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        0.5339611872146118,
+        0.152611301369863
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 925,
+        "y": 339,
+        "w": 21,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Eye R Highlight Main",
+      "nameZh": "右眼果冻主高光",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        0.4626141552511416,
+        0.14982876712328766
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 798,
+        "y": 337,
+        "w": 25,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Eye L Highlight Main",
+      "nameZh": "左眼果冻主高光",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        0.5219748858447488,
+        0.1487585616438356
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 902,
+        "y": 334,
+        "w": 25,
+        "h": 27
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Eye R Starry",
+      "nameZh": "右眼语核星芒（星星眼）",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        0.4694634703196347,
+        0.15303938356164384
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 807,
+        "y": 340,
+        "w": 31,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Eye L Starry",
+      "nameZh": "左眼语核星芒（星星眼）",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        0.5276826484018264,
+        0.15175513698630136
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 909,
+        "y": 337,
+        "w": 31,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Eye R Lashes Lower",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        0.4660388127853881,
+        0.16074486301369864
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./zuiko/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 790,
+        "y": 364,
+        "w": 53,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Eye L Lashes Lower",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        0.5305365296803652,
+        0.15946061643835616
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./zuiko/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 904,
+        "y": 361,
+        "w": 51,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Eye R Lashes Upper",
+      "nameZh": "右眼上睫毛（路径变形）",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        0.4631849315068493,
+        0.1500428082191781
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 767,
+        "y": 323,
+        "w": 89,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Eye L Lashes Upper",
+      "nameZh": "左眼上睫毛（路径变形）",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        0.5319634703196348,
+        0.1487585616438356
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 887,
+        "y": 320,
+        "w": 90,
+        "h": 55
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Eye R Crease",
+      "nameZh": "右眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        0.4717465753424658,
+        0.14383561643835616
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./zuiko/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 799,
+        "y": 322,
+        "w": 55,
+        "h": 28
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Eye L Crease",
+      "nameZh": "左眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        0.5236872146118722,
+        0.1425513698630137
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./zuiko/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 886,
+        "y": 318,
+        "w": 63,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Eye R Closed",
+      "nameZh": "右眼微笑闭眼",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        0.4646118721461187,
+        0.15560787671232876
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 773,
+        "y": 346,
+        "w": 82,
+        "h": 35
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Eye L Closed",
+      "nameZh": "左眼微笑闭眼",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        0.5316780821917808,
+        0.15496575342465754
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./zuiko/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 890,
+        "y": 345,
+        "w": 83,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "口腔内壁（蒙版）",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        0.5,
+        0.18664383561643835
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./zuiko/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 840,
+        "y": 414,
+        "w": 72,
+        "h": 50
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "舌头（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        0.5,
+        0.18664383561643835
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./zuiko/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 844,
+        "y": 420,
+        "w": 64,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Mouth Teeth",
+      "nameZh": "上排牙齿（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        0.5,
+        0.18664383561643835
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./zuiko/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 847,
+        "y": 415,
+        "w": 58,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Mouth Lip Open",
+      "nameZh": "张口唇线（A/I/E）",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        0.5,
+        0.18664383561643835
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./zuiko/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 840,
+        "y": 414,
+        "w": 72,
+        "h": 50
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Mouth Pout",
+      "nameZh": "嘟嘴圆唇（O/U 专用）",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        0.5,
+        0.18664383561643835
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./zuiko/parts/mouth_pout.png",
+      "bounds": {
+        "x": 858,
+        "y": 419,
+        "w": 36,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Mouth Closed",
+      "nameZh": "闭口微笑唇线",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        0.5,
+        0.18664383561643835
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./zuiko/parts/mouth_closed.png",
+      "bounds": {
+        "x": 844,
+        "y": 420,
+        "w": 64,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "Brow R",
+      "nameZh": "右眉毛（三点曲线）",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        0.4611872146118721,
+        0.13334760273972604
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./zuiko/parts/brow_R.png",
+      "bounds": {
+        "x": 764,
+        "y": 297,
+        "w": 88,
+        "h": 29
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "Brow L",
+      "nameZh": "左眉毛（三点曲线）",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        0.528824200913242,
+        0.13184931506849315
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./zuiko/parts/brow_L.png",
+      "bounds": {
+        "x": 880,
+        "y": 295,
+        "w": 93,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Hair Side R",
+      "nameZh": "右侧发（独立三段摆）",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        0.4743150684931507,
+        0.08347602739726027
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./zuiko/parts/hair_side_R.png",
+      "bounds": {
+        "x": 693,
+        "y": 110,
+        "w": 219,
+        "h": 389
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Hair Side L",
+      "nameZh": "左侧发（独立三段摆）",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        0.521689497716895,
+        0.08261986301369863
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./zuiko/parts/hair_side_L.png",
+      "bounds": {
+        "x": 868,
+        "y": 125,
+        "w": 190,
+        "h": 374
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Hair Bangs",
+      "nameZh": "中刘海与头顶发冠",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        0.4994292237442922,
+        0.07748287671232877
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./zuiko/parts/hair_bangs.png",
+      "bounds": {
+        "x": 768,
+        "y": 160,
+        "w": 210,
+        "h": 266
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge",
+      "nameZh": "頭頂短髮束",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        0.5091324200913242,
+        0.0646404109589041
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./zuiko/parts/ahoge.png",
+      "bounds": {
+        "x": 769,
+        "y": 110,
+        "w": 142,
+        "h": 68
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ],
+  "profile": "zuiko"
+}
