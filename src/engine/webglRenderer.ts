@@ -1,3 +1,5 @@
+import type { PerformanceFrame } from './expressions';
+import { applyBustMotion, bustWeights } from './bustPhysics';
 import { zuikoPose } from './zuiko';
 import type { Live2DPartMeta, ParamValues, RenderOptions, RigManifest } from '../types/live2d';
 import { evalBezierPath1D, evalCubicWarpDelta } from './bezierWarp';
@@ -12,6 +14,7 @@ interface LoadedPart {
   indexCount: number;
   wireIndexCount: number;
   basePositions: Float32Array;
+  bustWeights?: Float32Array;
   deformedPositions: Float32Array;
   uvs: Float32Array;
 }
@@ -26,11 +29,17 @@ uniform vec2 u_viewportSize;
 uniform float u_zoom;
 uniform vec2 u_pan;
 uniform vec2 u_offsetPx;
+uniform vec3 u_tile;
+uniform vec2 u_atlasEyes;
 
 out vec2 v_uv;
+out float v_eyeAlpha;
 
 void main() {
-  v_uv = a_uv;
+  v_uv = (a_uv + u_tile.xy) * u_tile.z;
+  // Fade the open lashes into the blink layer without hiding the brows.
+  float aperture = a_uv.x > 0.5 ? u_atlasEyes.y : u_atlasEyes.x;
+  v_eyeAlpha = mix(1.0, smoothstep(0.06, 0.33, aperture), smoothstep(0.53, 0.59, a_uv.y));
   float modelAspect = u_canvasSize.x / u_canvasSize.y;
   float viewAspect = u_viewportSize.x / u_viewportSize.y;
 
@@ -53,8 +62,10 @@ void main() {
 const FRAG_SRC = `#version 300 es
 precision highp float;
 in vec2 v_uv;
+in float v_eyeAlpha;
 
 uniform sampler2D u_tex;
+uniform vec3 u_previous;
 uniform float u_opacity;
 uniform float u_alphaCutoff;
 uniform float u_ledGlow;
@@ -71,6 +82,9 @@ void main() {
   }
 
   vec4 c = texture(u_tex, v_uv);
+  if (u_previous.z > 0.0) {
+    c = mix(c, texture(u_tex, v_uv + u_previous.xy), u_previous.z);
+  }
   if (u_mode == 2) {
     if (c.a < u_alphaCutoff) discard;
     outColor = vec4(1.0);
@@ -114,7 +128,11 @@ void main() {
     c.rgb = mix(c.rgb, vec3(1.0, 0.44, 0.54), clamp(blush, 0.0, 0.48));
   }
 
-  float finalA = c.a * u_opacity;
+  if (u_cheekBlush < 0.0) {
+    float grey = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+    c.rgb = mix(c.rgb, vec3(grey) * vec3(0.88, 0.86, 0.92), -u_cheekBlush);
+  }
+  float finalA = c.a * u_opacity * v_eyeAlpha;
   outColor = vec4(c.rgb * finalA, finalA);
 }
 `;
@@ -185,6 +203,15 @@ export class Live2DWebGLRenderer {
   private uPan: WebGLUniformLocation | null = null;
   private uOffsetPx: WebGLUniformLocation | null = null;
   private uTex: WebGLUniformLocation | null = null;
+  private tile = 0;
+  private mouthTile = 0;
+  private openLeft = 1;
+  private openRight = 1;
+  private uAtlasEyes: WebGLUniformLocation | null = null;
+  private previousTile = 0;
+  private previousMix = 0;
+  private uPrevious: WebGLUniformLocation | null = null;
+  private uTile: WebGLUniformLocation | null = null;
   private uOpacity: WebGLUniformLocation | null = null;
   private uAlphaCutoff: WebGLUniformLocation | null = null;
   private uLedGlow: WebGLUniformLocation | null = null;
@@ -211,6 +238,9 @@ export class Live2DWebGLRenderer {
     this.uPan = gl.getUniformLocation(this.program, 'u_pan');
     this.uOffsetPx = gl.getUniformLocation(this.program, 'u_offsetPx');
     this.uTex = gl.getUniformLocation(this.program, 'u_tex');
+    this.uAtlasEyes = gl.getUniformLocation(this.program, 'u_atlasEyes');
+    this.uPrevious = gl.getUniformLocation(this.program, 'u_previous');
+    this.uTile = gl.getUniformLocation(this.program, 'u_tile');
     this.uOpacity = gl.getUniformLocation(this.program, 'u_opacity');
     this.uAlphaCutoff = gl.getUniformLocation(this.program, 'u_alphaCutoff');
     this.uLedGlow = gl.getUniformLocation(this.program, 'u_ledGlow');
@@ -315,6 +345,7 @@ export class Live2DWebGLRenderer {
         indexCount: indices.length,
         wireIndexCount: wireIndices.length,
         basePositions,
+        bustWeights: bustWeights(manifest, meta.id, basePositions),
         deformedPositions,
         uvs,
       };
@@ -1030,6 +1061,16 @@ export class Live2DWebGLRenderer {
 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, part.texture);
+    if (part.meta.id === 'expression_eyes') gl.uniform2f(this.uAtlasEyes, this.openRight, this.openLeft);
+    else gl.uniform2f(this.uAtlasEyes, 1, 1);
+    const grid = part.meta.atlasGrid ?? 1;
+    const index = part.meta.id === 'expression_mouth' ? this.mouthTile : this.tile;
+    gl.uniform3f(this.uTile, index % grid, Math.floor(index / grid) % grid, 1 / grid);
+    if (grid > 1 && this.previousMix > 0) {
+      const last = part.meta.id === 'expression_mouth' && this.previousTile === 59 ? 52 : this.previousTile;
+      gl.uniform3f(this.uPrevious, (last % grid - index % grid) / grid,
+        (Math.floor(last / grid) - Math.floor(index / grid)) / grid, this.previousMix);
+    } else gl.uniform3f(this.uPrevious, 0, 0, 0);
     gl.uniform1i(this.uTex, 0);
     gl.uniform2f(this.uOffsetPx, offsetX, offsetY);
     gl.uniform1f(this.uOpacity, opacity);
@@ -1048,7 +1089,7 @@ export class Live2DWebGLRenderer {
     }
   }
 
-  public render(params: ParamValues, options: RenderOptions): void {
+  public render(params: ParamValues, options: RenderOptions, action?: PerformanceFrame): void {
     const gl = this.gl;
     const manifest = this.manifest;
     if (!manifest || this.parts.length === 0) return;
@@ -1076,13 +1117,35 @@ export class Live2DWebGLRenderer {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const timeSec = performance.now() / 1000;
-    const pose = manifest.profile === 'zuiko' ? zuikoPose(params, manifest) : undefined;
+    if (manifest.profile !== 'reiun') action = undefined;
+    this.openLeft = params.ParamEyeLOpen;
+    this.openRight = params.ParamEyeROpen;
+    this.previousTile = (action?.previous ?? 1) - 1;
+    this.previousMix = action?.previous ? 1 - action.strength : 0;
+    this.tile = (action?.number ?? 1) - 1;
+    // The resting pose of 60 borrows the closed friendly smile in 53.
+    this.mouthTile = action?.number === 60 && action.tongue < 0.04 ? 52 : this.tile;
+    const pose = manifest.profile === 'zuiko' || manifest.profile === 'reiun'
+      ? zuikoPose(params, manifest, action) : undefined;
     const states = new Map<
       string,
       { opacity: number; ledGlow: number; cheekBlush: number; sparkleBoost: number }
     >();
     for (const part of this.parts) {
-      states.set(part.meta.id, this.deformPart(part, params, manifest, timeSec, pose));
+      const { id, atlasGrid } = part.meta;
+      const st = this.deformPart(part, params, manifest, timeSec, pose);
+      if (part.bustWeights) applyBustMotion(part.deformedPositions, part.bustWeights, params);
+      const weight = action?.previous ? 1 : action?.strength ?? 0;
+      if (atlasGrid) {
+        st.opacity *= id === 'expression_mouth' && action?.speaking ? 0 : weight;
+      } else if (action) {
+        if (id === 'face_base' && action.number === 44) st.cheekBlush = -weight;
+        if (id === 'face_base' && action.number === 50) st.cheekBlush = -weight * 0.46;
+        if (id === 'nose' || id.startsWith('brow_') ||
+            (id.startsWith('eye_') && !id.endsWith('_closed')) ||
+            (id.startsWith('mouth_') && !action.speaking)) st.opacity *= 1 - weight;
+      }
+      states.set(id, st);
     }
 
     const axNorm = params.ParamAngleX / 30;
@@ -1146,6 +1209,7 @@ export class Live2DWebGLRenderer {
 
         // Subtle upper eyelashes & eyelid crease peeking through lower bang tips (26% translucency)
         const lashThroughIds = [
+          'expression_eyes',
           'eye_R_lashes_upper',
           'eye_L_lashes_upper',
           'eye_R_crease',

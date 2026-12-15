@@ -15,6 +15,8 @@ import {
   type TrackingTelemetry,
   type VowelPreset,
 } from './types/live2d';
+import { expressionId, sampleAction, type ExpressionPlayback } from './engine/expressions';
+import { BUST_DEFAULTS } from './engine/bustPhysics';
 import { Live2DPhysicsEngine } from './engine/physics';
 import { Live2DWebGLRenderer } from './engine/webglRenderer';
 import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
@@ -51,7 +53,7 @@ function getIsMobileViewport(): boolean {
 }
 
 function framing(id: StudioCharacter['id'], mobile: boolean) {
-  if (id !== 'zuiko') return { zoom: mobile ? 1.18 : 0.88, panX: 0, panY: mobile ? -0.02 : -0.06 };
+  if (id === 'langcore') return { zoom: mobile ? 1.18 : 0.88, panX: 0, panY: mobile ? -0.02 : -0.06 };
   const fit = Math.min(1, window.innerWidth / window.innerHeight / 0.75);
   const zoom = Math.min(2.6, 1.62 / fit);
   return { zoom, panX: 0, panY: 0.76 - 0.90 * zoom * fit };
@@ -60,7 +62,7 @@ function framing(id: StudioCharacter['id'], mobile: boolean) {
 // Keep the face on screen when moving from portrait to full-body framing.
 function zoomView(view: RenderOptions, requested: number, id: StudioCharacter['id']) {
   const zoom = Math.max(0.55, Math.min(2.6, requested));
-  if (id !== 'zuiko') return { ...view, zoom };
+  if (id === 'langcore') return { ...view, zoom };
   const fit = Math.min(1, window.innerWidth / window.innerHeight / 0.75);
   const offset = (z: number) => Math.min(0, 0.76 - 0.90 * z * fit);
   return { ...view, zoom, panY: view.panY + offset(zoom) - offset(view.zoom) };
@@ -68,7 +70,9 @@ function zoomView(view: RenderOptions, requested: number, id: StudioCharacter['i
 
 export function App() {
   const { t } = useI18n();
-  const [activeCharacterId, setActiveCharacterId] = useState<StudioCharacter['id']>('zuiko');
+  const [activeCharacterId, setActiveCharacterId] = useState<StudioCharacter['id']>(() =>
+    new URLSearchParams(window.location.search).get('character') === 'reiun' ? 'reiun' : 'zuiko'
+  );
   const [isMobile, setIsMobile] = useState<boolean>(getIsMobileViewport);
   const [mobileSheet, setMobileSheet] = useState<MobileSheetId>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -93,6 +97,7 @@ export function App() {
     hairDamping: 0.72,
     eyeJellyIntensity: 1.15,
     clothIntensity: 1.15,
+    ...BUST_DEFAULTS,
     earBounce: 1.1,
     breathEnabled: true,
     breathSpeed: 1.0,
@@ -135,6 +140,7 @@ export function App() {
   const audioRef = useRef<AudioLipSyncAnalyzer>(new AudioLipSyncAnalyzer());
 
   const manualParamsRef = useRef<ParamValues>(createDefaultParams());
+  const playback = useRef<ExpressionPlayback | null>(null);
   const targetExprRef = useRef<Partial<ParamValues> | null>(null);
   const liveParamsRef = useRef<ParamValues>(createDefaultParams());
   const cursorTargetRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -237,6 +243,12 @@ export function App() {
   // Load or hot-swap active Live2D character rig
   useEffect(() => {
     let cancelled = false;
+    playback.current = null;
+    targetExprRef.current = null;
+    manualParamsRef.current = createDefaultParams();
+    setActiveExpressionId('default');
+    setActiveVowelId('REST');
+    setManifest(null);
     setRenderOptions(p => ({ ...p, ...framing(activeCharacterId, isMobileRef.current) }));
     const activeChar = STUDIO_CHARACTERS.find((c) => c.id === activeCharacterId) ?? STUDIO_CHARACTERS[0];
 
@@ -249,7 +261,6 @@ export function App() {
         const data: RigManifest = await res.json();
         if (cancelled) return;
 
-        setManifest(data);
         const initialParts: Record<string, { visible: boolean; opacity: number }> = {};
         for (const p of data.parts) {
           initialParts[p.id] = { visible: p.visible, opacity: p.opacity };
@@ -261,6 +272,7 @@ export function App() {
           await rendererRef.current.loadRig(data);
         }
         if (!cancelled) {
+          setManifest(data);
           setLoading(false);
         }
       } catch (err) {
@@ -423,7 +435,8 @@ export function App() {
 
     const frame = (now: number) => {
       rafId = requestAnimationFrame(frame);
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      const elapsed = (now - lastTime) / 1000;
+      const dt = Math.min(elapsed, 0.05);
       lastTime = now;
 
       fpsFrames++;
@@ -513,23 +526,28 @@ export function App() {
         );
       }
 
+      let speaking = false;
       if (audioActiveRef.current) {
         const lip = audioRef.current.getMouthOpen();
         if (lip > 0.03) {
+          speaking = true;
           working.ParamMouthOpenY = Math.max(working.ParamMouthOpenY, lip);
         }
       }
 
       // 语音朗读时嘴部完全由语音时间轴驱动（优先级高于面捕/音捕/手动）
       if (speechEngine.sampleMouth(speechMouth, dt)) {
+        speaking = true;
         working.ParamMouthOpenY = speechMouth.open;
         working.ParamMouthForm = speechMouth.form;
         working.ParamMouthFunnel = speechMouth.funnel;
         working.ParamMouthPucker = speechMouth.pucker;
       }
 
+      const action = playback.current && sampleAction(playback.current, now, working, speaking, physicsConfigRef.current.autoBlink);
+      if (action) allowAutoBlink = action.allowBlink;
       const finalParams = physicsRef.current.update(
-        dt,
+        elapsed,
         working,
         physicsConfigRef.current,
         allowAutoBlink
@@ -557,7 +575,7 @@ export function App() {
           }
         : baseOpts;
 
-      rendererRef.current?.render(finalParams, effectiveOpts);
+      rendererRef.current?.render(finalParams, effectiveOpts, action?.frame);
 
       uiSyncAccum += dt;
       const detectedChanged =
@@ -658,21 +676,49 @@ export function App() {
   );
 
   const handleSelectExpression = useCallback((id: string) => {
+    const preset = EXPRESSION_PRESETS.find(e => e.id === id);
+    const entry = manifest?.expressions?.find(e => e.id === id);
+    if (!preset && !entry) return false;
+    playback.current = entry ? { number: Number(id), start: performance.now(), previous: playback.current?.number } : null;
     setActiveExpressionId(id);
     setActiveVowelId(null);
-    const preset = EXPRESSION_PRESETS.find((e) => e.id === id);
-    if (preset) {
-      targetExprRef.current = { ...preset.params };
-    }
+    targetExprRef.current = preset ? { ...preset.params } : null;
+    if (entry) Object.assign(manualParamsRef.current, EXPRESSION_PRESETS[0].params);
+    return true;
+  }, [manifest]);
+
+  useEffect(() => {
+    const entries = manifest?.expressions;
+    if (activeCharacterId !== 'reiun' || !entries) return;
+    window.reiun = {
+      list: () => entries.map(entry => ({ ...entry })),
+      play: value => {
+        const id = expressionId(value);
+        return id !== null && handleSelectExpression(id);
+      },
+      reset: () => handleSelectExpression('default'),
+      get active() {
+        return playback.current ? String(playback.current.number).padStart(2, '0') : null;
+      },
+    };
+    return () => { delete window.reiun; };
+  }, [activeCharacterId, manifest, handleSelectExpression]);
+
+  const releaseAction = useCallback(() => {
+    if (!playback.current) return;
+    playback.current = null;
+    setActiveExpressionId('default');
   }, []);
 
   const handleSelectVowel = useCallback((vowel: VowelPreset) => {
+    releaseAction();
     setActiveVowelId(vowel.id);
     targetExprRef.current = { ...vowel.params };
-  }, []);
+  }, [releaseAction]);
 
   const handleChangeParam = useCallback((id: ParamId, value: number) => {
     targetExprRef.current = null;
+    if (/^Param(Eye|Mouth|Brow|Cheek)/.test(id)) releaseAction();
     manualParamsRef.current[id] = value;
     setUiParams((prev) => ({ ...prev, [id]: value }));
     if (
@@ -684,10 +730,11 @@ export function App() {
     ) {
       handleChangeMode('manual');
     }
-  }, [handleChangeMode]);
+  }, [handleChangeMode, releaseAction]);
 
   const handleResetParams = useCallback(() => {
     const def = createDefaultParams();
+    playback.current = null;
     manualParamsRef.current = def;
     targetExprRef.current = null;
     physicsRef.current.reset();
@@ -740,6 +787,7 @@ export function App() {
     const payload = {
       ...manifest,
       currentParams: liveParamsRef.current,
+      expression: playback.current?.number,
       physicsConfig,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -906,6 +954,7 @@ export function App() {
           />
 
           <TrackingDock
+            expressions={manifest?.expressions}
             activeExpressionId={activeExpressionId}
             onSelectExpression={handleSelectExpression}
             activeVowelId={activeVowelId}

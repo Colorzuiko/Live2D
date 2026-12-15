@@ -30,7 +30,6 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import {
-  EXPRESSION_PRESETS,
   PARAM_DEFINITIONS,
   VOWEL_PRESETS,
   type FaceTrackingConfig,
@@ -46,6 +45,8 @@ import {
   type TrackingTelemetry,
   type VowelPreset,
 } from '../types/live2d';
+import { ExpressionPicker } from './ExpressionPicker';
+import { BustControls } from './BustControls';
 import { StudioSlider } from './StudioSlider';
 import { SpeechPanel, useSpeechDict } from './SpeechPanel';
 import { useI18n } from '../i18n/translations';
@@ -199,6 +200,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
   const nextBg = BG_CYCLE[(currentBgIdx + 1) % BG_CYCLE.length];
 
   const zuiko = manifest?.profile === 'zuiko';
+  const reiun = manifest?.profile === 'reiun';
   const sortedParts: Live2DPartMeta[] = manifest
     ? [...manifest.parts]
         .sort((a, b) => b.zIndex - a.zIndex)
@@ -209,7 +211,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
         })
     : [];
 
-  const activeParams = PARAM_DEFINITIONS.filter((d) => d.group === paramGroup && (zuiko ? !d.id.startsWith('ParamCatEar') : d.id !== 'ParamBinocularSwing'));
+  const activeParams = PARAM_DEFINITIONS.filter((d) => d.group === paramGroup && ((zuiko || reiun) ? !d.id.startsWith('ParamCatEar') : true) && (zuiko || d.id !== 'ParamBinocularSwing'));
 
   const showPiP = telemetry.active;
   const pipExpanded = activeSheet === 'tracking';
@@ -557,32 +559,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
             {/* TAB: Expressions & AIUEO */}
             {activeSheet === 'expr' && (
               <div className="flex flex-col gap-3">
-                <div className="grid grid-cols-4 gap-1.5">
-                  {EXPRESSION_PRESETS.map((preset) => {
-                    const active = activeExpressionId === preset.id;
-                    return (
-                      <button
-                        key={preset.id}
-                        type="button"
-                        onClick={() => onSelectExpression(preset.id)}
-                        className="md3-interactive h-10 px-1.5 rounded-[12px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
-                        style={{
-                          background: active
-                            ? 'var(--md-sys-color-primary-container)'
-                            : 'var(--md-sys-color-surface-container)',
-                          color: active
-                            ? 'var(--md-sys-color-on-primary-container)'
-                            : 'var(--md-sys-color-on-surface)',
-                          border: active
-                            ? '1px solid var(--md-sys-color-primary)'
-                            : '1px solid var(--md-sys-color-outline-variant)',
-                        }}
-                      >
-                        {t.exprNames[preset.id] ?? preset.nameZh}
-                      </button>
-                    );
-                  })}
-                </div>
+                <ExpressionPicker actions={manifest?.expressions} selected={activeExpressionId} onSelect={onSelectExpression} />
 
                 <div className="flex flex-col gap-1.5">
                   <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
@@ -789,7 +766,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
             )}
 
             {/* TAB: Speech (TTS 朗读 + 口型同步) */}
-            {activeSheet === 'speech' && <SpeechPanel zuiko={zuiko} />}
+            {activeSheet === 'speech' && <SpeechPanel characterName={zuiko || reiun ? manifest?.modelName : undefined} />}
 
             {/* TAB: Parameters (Categorized horizontal pills for fast thumb navigation) */}
             {activeSheet === 'params' && (
@@ -969,9 +946,10 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                   {(
                     [
                       { key: 'enabled', title: t.physicsEngine },
+                      { key: 'bustEnabled', title: t.bustEnabled },
                       { key: 'breathEnabled', title: t.autoBreath },
                       { key: 'autoBlink', title: t.autoBlink },
-                      ...(zuiko ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
+                      ...(zuiko || reiun ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
                     ] as const
                   ).map((item) => {
                     const on = physicsConfig[item.key];
@@ -980,6 +958,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                         key={item.key}
                         type="button"
                         role="switch"
+                        aria-label={item.title}
                         aria-checked={on}
                         onClick={() => onChangePhysics({ [item.key]: !on })}
                         className="md3-interactive px-3 h-10 rounded-[12px] flex items-center justify-between gap-2 cursor-pointer"
@@ -1010,6 +989,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                 </div>
 
                 <div className="flex flex-col gap-0.5">
+                  <BustControls config={physicsConfig} onChange={onChangePhysics} />
                   <StudioSlider
                     label={t.eyeJelly}
                     value={physicsConfig.eyeJellyIntensity}
@@ -1046,7 +1026,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                     defaultValue={0.72}
                     onChange={(v) => onChangePhysics({ hairDamping: v })}
                   />
-                  <StudioSlider
+                  {!reiun && <StudioSlider
                     label={zuiko ? t.paramLabels.ParamBinocularSwing : t.earBounce}
                     value={physicsConfig.earBounce}
                     min={0}
@@ -1054,7 +1034,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                     step={0.05}
                     defaultValue={1.1}
                     onChange={(v) => onChangePhysics({ earBounce: v })}
-                  />
+                  />}
                 </div>
               </div>
             )}

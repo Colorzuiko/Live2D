@@ -1,4 +1,5 @@
 import type { ParamValues, PhysicsConfig } from '../types/live2d';
+import { BustPhysics } from './bustPhysics';
 import { MultiPendulumChain } from './bezierWarp';
 
 /**
@@ -17,6 +18,8 @@ import { MultiPendulumChain } from './bezierWarp';
  * - Smooth Shoulder/Sleeve Arm follow-through
  */
 export class Live2DPhysicsEngine {
+  private bust = new BustPhysics();
+
   private hairFrontChain = new MultiPendulumChain([
     { length: 0.8, reaction: 0.95, damping: 6.4, stiffness: 52, scale: 1.0 },
   ]);
@@ -79,6 +82,7 @@ export class Live2DPhysicsEngine {
   private blinkPhase = -1;
 
   public reset(): void {
+    this.bust.reset();
     this.hairFrontChain.reset();
     this.hairSideChain.reset();
     this.hairBackChain.reset();
@@ -144,6 +148,9 @@ export class Live2DPhysicsEngine {
         }
       }
     }
+
+    // Also step when disabled to clear inertia and output parameters.
+    this.bust.update(dtRaw, out, config);
 
     // 4. Multi-Stage Coupled Pendulum Physics3 Simulation
     if (config.enabled) {

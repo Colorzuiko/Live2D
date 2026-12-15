@@ -13,16 +13,18 @@ import {
   Eye,
 } from 'lucide-react';
 import {
-  EXPRESSION_PRESETS,
+  type ExpressionAction,
   VOWEL_PRESETS,
   type FaceTrackingConfig,
   type TrackingTelemetry,
   type VowelPreset,
 } from '../types/live2d';
+import { ExpressionPicker } from './ExpressionPicker';
 import { StudioSlider } from './StudioSlider';
 import { useI18n } from '../i18n/translations';
 
 interface TrackingDockProps {
+  expressions?: ExpressionAction[];
   activeExpressionId: string;
   onSelectExpression: (id: string) => void;
   activeVowelId: VowelPreset['id'] | null;
@@ -40,6 +42,7 @@ interface TrackingDockProps {
 }
 
 export const TrackingDock: React.FC<TrackingDockProps> = ({
+  expressions,
   activeExpressionId,
   onSelectExpression,
   activeVowelId,
@@ -65,32 +68,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = ({
           <h2 className="text-[12.5px] font-semibold tracking-[-0.01em]">{t.expressions}</h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5">
-          {EXPRESSION_PRESETS.map((preset) => {
-            const active = activeExpressionId === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => onSelectExpression(preset.id)}
-                className="md3-interactive h-8 px-2.5 rounded-[11px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
-                style={{
-                  background: active
-                    ? 'var(--md-sys-color-primary-container)'
-                    : 'var(--md-sys-color-surface-container)',
-                  color: active
-                    ? 'var(--md-sys-color-on-primary-container)'
-                    : 'var(--md-sys-color-on-surface)',
-                  border: active
-                    ? '1px solid var(--md-sys-color-primary)'
-                    : '1px solid var(--md-sys-color-outline-variant)',
-                }}
-              >
-                {t.exprNames[preset.id] ?? preset.nameZh}
-              </button>
-            );
-          })}
-        </div>
+        <ExpressionPicker actions={expressions} selected={activeExpressionId} onSelect={onSelectExpression} />
 
         {/* AIUEO Vowel Quick Row */}
         <div

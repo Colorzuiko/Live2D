@@ -1,4 +1,5 @@
 import type { Live2DPartMeta, ParamValues, RigManifest } from '../types/live2d';
+import type { PerformanceFrame } from './expressions';
 
 type Point = [number, number];
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -9,8 +10,9 @@ function ramp(v: number) {
 
 // The source drawing uses a 1752 × 2336 coordinate system. All meshes share
 // the same body, neck and head transforms, including the stencil masks.
-export function zuikoPose(p: ParamValues, rig: RigManifest) {
+export function zuikoPose(p: ParamValues, rig: RigManifest, action?: PerformanceFrame) {
   const { canvasWidth: w, canvasHeight: h } = rig;
+  const reiun = rig.profile === 'reiun';
   const point = ([u, v]: Point): Point => [u * w, v * h];
   const [cx, chin] = point(rig.headPivot);
   const [, collar] = point(rig.neckPivot);
@@ -85,9 +87,12 @@ export function zuikoPose(p: ParamValues, rig: RigManifest) {
         const angle = (left ? p.ParamArmL : p.ParamArmR) * -side * 0.24 * ramp((y - py) / 165);
         pos = body(px + (x - px) * Math.cos(angle) - (y - py) * Math.sin(angle),
                    py + (x - px) * Math.sin(angle) + (y - py) * Math.cos(angle));
+      } else if (id === 'bow') {
+        const flutter = ramp((y - py) / 110);
+        pos = body(x + flutter * p.ParamRibbonSway * 9, y - flutter * breath * 0.18);
       } else if (id === 'binoculars' || id.startsWith('strap_')) {
         pos = gear(x, y, id !== 'binoculars');
-      } else if (id === 'skirt_pleated' || id === 'jacket_torso' || id === 'jacket_knot') {
+      } else if (id === 'skirt_pleated' || id === 'jacket_torso' || id === 'jacket_back' || id === 'jacket_knot') {
         const skirt = id === 'skirt_pleated', knot = id === 'jacket_knot';
         const t = ramp((y - py) / (skirt ? 325 : knot ? 275 : 545));
         const shift = skirt ? 24 * p.ParamSkirtSway : knot ? 29 * p.ParamRibbonSway :
@@ -95,7 +100,31 @@ export function zuikoPose(p: ParamValues, rig: RigManifest) {
         pos = body(x + t * shift, y - (x - cx) * t * shift / 1150);
       } else {
         let depth = 28;
-        if (eye) {
+        if (meta.atlasGrid && action) {
+          if (id === 'expression_eyes') {
+            const openness = x > cx ? p.ParamEyeLOpen : p.ParamEyeROpen;
+            const lid = ey + 6;
+            const brow = ramp((ey - y - 20) / 12);
+            const squeeze = action.aperture * Math.max(0.02, openness);
+            const lower = ramp((y - ey - 16) / 9);
+            y += (lid - y) * (1 - squeeze) * (1 - brow) * (1 - lower) + action.brow * brow;
+          } else if (id === 'expression_fx') {
+            // Drift the breath puff and let the alarm marks rise independently.
+            if (action.number === 21 && x < cx - 92) {
+              x -= (action.mouth - 1) * 35;
+              y -= (action.mouth - 1) * 12;
+            } else if (Math.abs(x - cx) > 100 && y < ey) {
+              y += action.brow * 2;
+            } else if ((action.number === 45 || action.number === 47) && y > ey + 24) {
+              y += action.tremble * ramp((y - ey - 24) / 50);
+            }
+          } else if (id === 'expression_mouth') {
+            const showTongue = action.number === 60 && action.tongue >= 0.04;
+            const dy = y - my;
+            y = my + dy * action.mouth * (showTongue && dy > 0 ? action.tongue : 1) + action.tremble;
+            depth = 25;
+          }
+        } else if (eye) {
           const aperture = Math.max(0.04, open);
           const lid = ey + 6 - smile * 4;
           if (gaze) {
@@ -130,16 +159,16 @@ export function zuikoPose(p: ParamValues, rig: RigManifest) {
           depth = 36;
         } else if (id === 'face_base') {
           depth = 7;
-          const jaw = ramp((y - 390) / 85);
+          const jaw = ramp((y - (reiun ? 345 : 390)) / 85);
           x += (x - cx) * 0.085 * p.ParamCheekPuff * Math.sin(jaw * Math.PI);
           y += jaw * a * 5;
         } else if (id.startsWith('ear_')) {
           depth = -6;
         } else if (id === 'back_hair' || id.startsWith('hair_side_')) {
-          const rear = id === 'back_hair', t = ramp((y - 195) / 291);
+          const rear = id === 'back_hair', t = ramp((y - 195) / (reiun ? rear ? 780 : 490 : 291));
           const mid = rear ? p.ParamHairBack1 : p.ParamHairSide1;
           const tip = rear ? p.ParamHairBack2 : p.ParamHairSide2;
-          x += t * (mid * (1 - t) * 24 + tip * (rear ? 12 : 17) * t);
+          x += t * (mid * (1 - t) * 24 + tip * (rear ? reiun ? 54 : 12 : 17) * t);
           depth = rear ? -4 : 8 + t * 4;
         } else if (id === 'hair_bangs') {
           const t = ramp((y - 181) / 176);

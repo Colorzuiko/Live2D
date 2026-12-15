@@ -294,11 +294,11 @@ const inputStyle: React.CSSProperties = {
 };
 
 /** 语音设置块：与朗读输入框一起放在「说话」页签 / 抽屉里 */
-export const SpeechSettingsBlock: React.FC<{ zuiko?: boolean; onPickSample?: (text: string) => void }> = ({
-  onPickSample, zuiko,
+export const SpeechSettingsBlock: React.FC<{ characterName?: string; onPickSample?: (text: string) => void }> = ({
+  onPickSample, characterName,
 }) => {
   const d = useSpeechDict();
-  const sample = zuiko ? d.sample.replace(/语核酱|語核醬|LangCore-chan|語核ちゃん|어핵짱/, 'Zuiko') : d.sample;
+  const sample = characterName ? d.sample.replace(/语核酱|語核醬|LangCore-chan|語核ちゃん|어핵짱/, characterName) : d.sample;
   const { locale } = useI18n();
   const engine = getSpeechEngine();
   const state = useSyncExternalStore(engine.subscribe, engine.getSnapshot);
@@ -523,7 +523,7 @@ export const SpeechSettingsBlock: React.FC<{ zuiko?: boolean; onPickSample?: (te
   );
 };
 
-export const SpeechPanel: React.FC<{ zuiko?: boolean }> = ({ zuiko }) => {
+export const SpeechPanel: React.FC<{ characterName?: string }> = ({ characterName }) => {
   const d = useSpeechDict();
   const engine = getSpeechEngine();
   const state = useSyncExternalStore(engine.subscribe, engine.getSnapshot);
@@ -615,7 +615,7 @@ export const SpeechPanel: React.FC<{ zuiko?: boolean }> = ({ zuiko }) => {
         </div>
       </div>
 
-      <SpeechSettingsBlock zuiko={zuiko} onPickSample={setText} />
+      <SpeechSettingsBlock characterName={characterName} onPickSample={setText} />
     </div>
   );
 };

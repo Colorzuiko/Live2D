@@ -21,6 +21,7 @@ import {
   type PhysicsConfig,
   type RigManifest,
 } from '../types/live2d';
+import { BustControls } from './BustControls';
 import { StudioSlider } from './StudioSlider';
 import { useI18n } from '../i18n/translations';
 import { PartPreviewModal } from './PartPreviewModal';
@@ -87,6 +88,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
 
   const zuiko = manifest?.profile === 'zuiko';
+  const reiun = manifest?.profile === 'reiun';
   const sortedParts: Live2DPartMeta[] = manifest
     ? [...manifest.parts]
         .sort((a, b) => b.zIndex - a.zIndex)
@@ -159,7 +161,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </div>
 
             {PARAM_GROUPS.map((group) => {
-              const items = PARAM_DEFINITIONS.filter((d) => d.group === group.id && (zuiko ? !d.id.startsWith('ParamCatEar') : d.id !== 'ParamBinocularSwing'));
+              const items = PARAM_DEFINITIONS.filter((d) => d.group === group.id && ((zuiko || reiun) ? !d.id.startsWith('ParamCatEar') : true) && (zuiko || d.id !== 'ParamBinocularSwing'));
               const isCollapsed = !!collapsed[group.id];
               return (
                 <div
@@ -376,9 +378,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               {(
                 [
                   { key: 'enabled', title: t.physicsEngine },
+                  { key: 'bustEnabled', title: t.bustEnabled },
                   { key: 'breathEnabled', title: t.autoBreath },
                   { key: 'autoBlink', title: t.autoBlink },
-                  ...(zuiko ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
+                  ...(zuiko || reiun ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
                 ] as const
               ).map((item) => {
                 const on = physicsConfig[item.key];
@@ -392,6 +395,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     <button
                       type="button"
                       role="switch"
+                      aria-label={item.title}
                       aria-checked={on}
                       onClick={() => onChangePhysics({ [item.key]: !on })}
                       className="relative w-10 h-5.5 rounded-full transition-colors cursor-pointer shrink-0"
@@ -420,6 +424,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 border: '1px solid var(--md-sys-color-outline-variant)',
               }}
             >
+              <BustControls config={physicsConfig} onChange={onChangePhysics} />
               <StudioSlider
                 label={t.eyeJelly}
                 value={physicsConfig.eyeJellyIntensity}
@@ -456,7 +461,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 defaultValue={0.72}
                 onChange={(v) => onChangePhysics({ hairDamping: v })}
               />
-              <StudioSlider
+              {!reiun && <StudioSlider
                 label={zuiko ? t.paramLabels.ParamBinocularSwing : t.earBounce}
                 value={physicsConfig.earBounce}
                 min={0}
@@ -464,7 +469,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 step={0.05}
                 defaultValue={1.1}
                 onChange={(v) => onChangePhysics({ earBounce: v })}
-              />
+              />}
               <StudioSlider
                 label={t.breathSpeed}
                 value={physicsConfig.breathSpeed}
@@ -487,7 +492,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </div>
           </div>
         )}
-        {tab === 'speech' && <SpeechPanel zuiko={zuiko} />}
+        {tab === 'speech' && <SpeechPanel characterName={zuiko || reiun ? manifest?.modelName : undefined} />}
       </div>
     </aside>
 

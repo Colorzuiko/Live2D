@@ -40,6 +40,10 @@ export type ParamId =
   | 'ParamEyeJellyX'
   | 'ParamEyeJellyY'
   | 'ParamLashWiggle'
+  | 'ParamBustRX'
+  | 'ParamBustRY'
+  | 'ParamBustLX'
+  | 'ParamBustLY'
   | 'ParamSkirtSway'
   | 'ParamBinocularSwing'
   | 'ParamRibbonSway';
@@ -69,7 +73,7 @@ export interface PartRect {
 }
 
 export interface StudioCharacter {
-  id: 'langcore' | 'zuiko';
+  id: 'langcore' | 'zuiko' | 'reiun';
   name: string;
   studioTitle: string;
   rigUrl: string;
@@ -77,6 +81,7 @@ export interface StudioCharacter {
 
 export const STUDIO_CHARACTERS: StudioCharacter[] = [
   { id: 'zuiko', name: 'Zuiko', studioTitle: 'Zuiko Studio', rigUrl: './zuiko/rig.json' },
+  { id: 'reiun', name: 'Reiun', studioTitle: 'Reiun Studio', rigUrl: './reiun/rig.json' },
   { id: 'langcore', name: '语核酱', studioTitle: '语核酱 Studio', rigUrl: './model/rig.json' },
 ];
 
@@ -94,9 +99,17 @@ export interface Live2DPartMeta {
   visible: boolean;
   opacity: number;
   clipBy?: string;
+  atlasGrid?: number;
+}
+
+export interface ExpressionAction {
+  id: string;
+  name: string;
+  nameZh: string;
 }
 
 export interface RigManifest {
+  expressions?: ExpressionAction[];
   profile?: StudioCharacter['id'];
   modelName: string;
   version: string;
@@ -132,6 +145,10 @@ export interface PhysicsConfig {
   hairDamping: number;
   eyeJellyIntensity: number;
   clothIntensity: number;
+  bustEnabled: boolean;
+  bustStrength: number;
+  bustDamping: number;
+  bustFrequency: number;
   earBounce: number;
   breathEnabled: boolean;
   breathSpeed: number;
@@ -231,6 +248,10 @@ export const PARAM_DEFINITIONS: ParamDefinition[] = [
   { id: 'ParamEyeJellyX', label: 'Eye Jelly X', labelZh: '眼部高光 X', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamEyeJellyY', label: 'Eye Jelly Y', labelZh: '眼部高光 Y', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamLashWiggle', label: 'Lash Wiggle', labelZh: '睫毛微颤', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+  { id: 'ParamBustRX', label: 'Right chest X', labelZh: '右胸水平', group: 'physics', min: -1.5, max: 1.5, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+  { id: 'ParamBustRY', label: 'Right chest Y', labelZh: '右胸垂直', group: 'physics', min: -1.5, max: 1.5, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+  { id: 'ParamBustLX', label: 'Left chest X', labelZh: '左胸水平', group: 'physics', min: -1.5, max: 1.5, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
+  { id: 'ParamBustLY', label: 'Left chest Y', labelZh: '左胸垂直', group: 'physics', min: -1.5, max: 1.5, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamSkirtSway', label: 'Skirt', labelZh: '裙摆', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamBinocularSwing', label: 'Binoculars', labelZh: '望遠鏡擺動', group: 'physics', min: -1.25, max: 1.25, defaultValue: 0, step: 0.01, readOnlyPhysics: true },
   { id: 'ParamRibbonSway', label: 'Ribbon', labelZh: '飘带与腰包', group: 'physics', min: -1.2, max: 1.2, defaultValue: 0, step: 0.01, readOnlyPhysics: true },

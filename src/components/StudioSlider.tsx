@@ -116,6 +116,7 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
 
         <input
           type="range"
+          aria-label={label}
           className="studio-slider studio-slider--overlay relative z-10"
           min={min}
           max={max}
