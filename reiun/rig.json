@@ -1,0 +1,1401 @@
+{
+  "profile": "reiun",
+  "modelName": "Reiun",
+  "version": "1.0.0",
+  "canvasWidth": 1752,
+  "canvasHeight": 2336,
+  "headPivot": [
+    0.5068493150684932,
+    0.1780821917808219
+  ],
+  "neckPivot": [
+    0.5051369863013698,
+    0.20419520547945205
+  ],
+  "eyeLCenter": [
+    0.533675799086758,
+    0.13184931506849315
+  ],
+  "eyeRCenter": [
+    0.4811643835616438,
+    0.13184931506849315
+  ],
+  "mouthCenter": [
+    0.507420091324201,
+    0.1622431506849315
+  ],
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "back hair",
+      "nameZh": "后发（三段摆锤）",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        0.5057077625570776,
+        0.09417808219178082
+      ],
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./reiun/parts/back_hair.png",
+      "bounds": {
+        "x": 581,
+        "y": 113,
+        "w": 443,
+        "h": 898
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_back",
+      "name": "jacket back",
+      "nameZh": "外套後襬",
+      "group": "body",
+      "zIndex": 1,
+      "pivot": [
+        0.5028538812785388,
+        0.3638698630136986
+      ],
+      "meshCols": 16,
+      "meshRows": 20,
+      "src": "./reiun/parts/jacket_back.png",
+      "bounds": {
+        "x": 578,
+        "y": 824,
+        "w": 593,
+        "h": 576
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "leg_R",
+      "name": "leg R",
+      "nameZh": "右腿與樂福鞋",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        0.4429223744292237,
+        0.5051369863013698
+      ],
+      "meshCols": 10,
+      "meshRows": 24,
+      "src": "./reiun/parts/leg_R.png",
+      "bounds": {
+        "x": 661,
+        "y": 1174,
+        "w": 215,
+        "h": 1097
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "leg_L",
+      "name": "leg L",
+      "nameZh": "左腿與樂福鞋",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        0.5610730593607306,
+        0.5051369863013698
+      ],
+      "meshCols": 10,
+      "meshRows": 24,
+      "src": "./reiun/parts/leg_L.png",
+      "bounds": {
+        "x": 884,
+        "y": 1175,
+        "w": 200,
+        "h": 1096
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "body inner",
+      "nameZh": "襯衫與頸部",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        0.5028538812785388,
+        0.3600171232876712
+      ],
+      "meshCols": 16,
+      "meshRows": 56,
+      "src": "./reiun/parts/body_inner.png",
+      "bounds": {
+        "x": 681,
+        "y": 383,
+        "w": 400,
+        "h": 708
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "neck_shadow",
+      "name": "neck shadow",
+      "nameZh": "下巴投影",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        0.5062785388127854,
+        0.1819349315068493
+      ],
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./reiun/parts/neck_shadow.png",
+      "bounds": {
+        "x": 831,
+        "y": 384,
+        "w": 104,
+        "h": 89
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "skirt pleated",
+      "nameZh": "藍格紋百褶裙",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        0.5028538812785388,
+        0.3698630136986301
+      ],
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./reiun/parts/skirt_pleated.png",
+      "bounds": {
+        "x": 620,
+        "y": 832,
+        "w": 515,
+        "h": 445
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_torso",
+      "name": "jacket torso",
+      "nameZh": "腰間外套",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        0.5028538812785388,
+        0.3638698630136986
+      ],
+      "meshCols": 14,
+      "meshRows": 16,
+      "src": "./reiun/parts/jacket_torso.png",
+      "bounds": {
+        "x": 578,
+        "y": 824,
+        "w": 593,
+        "h": 576
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "jacket_knot",
+      "name": "jacket knot",
+      "nameZh": "外套繫結與袖口",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        0.5028538812785388,
+        0.3707191780821918
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./reiun/parts/jacket_knot.png",
+      "bounds": {
+        "x": 677,
+        "y": 823,
+        "w": 395,
+        "h": 360
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "arm R",
+      "nameZh": "右臂與捲袖",
+      "group": "body",
+      "zIndex": 9,
+      "pivot": [
+        0.408675799086758,
+        0.2247431506849315
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./reiun/parts/arm_R.png",
+      "bounds": {
+        "x": 534,
+        "y": 491,
+        "w": 227,
+        "h": 804
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "arm L",
+      "nameZh": "左臂與捲袖",
+      "group": "body",
+      "zIndex": 10,
+      "pivot": [
+        0.603310502283105,
+        0.2247431506849315
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./reiun/parts/arm_L.png",
+      "bounds": {
+        "x": 1006,
+        "y": 491,
+        "w": 210,
+        "h": 804
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "bow",
+      "name": "bow",
+      "nameZh": "藍格紋蝴蝶結",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        0.507420091324201,
+        0.23544520547945205
+      ],
+      "meshCols": 12,
+      "meshRows": 12,
+      "src": "./reiun/parts/bow.png",
+      "bounds": {
+        "x": 792,
+        "y": 489,
+        "w": 196,
+        "h": 191
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "ear R",
+      "nameZh": "右耳（反视差景深）",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        0.4517694063926941,
+        0.1404109589041096
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/ear_R.png",
+      "bounds": {
+        "x": 764,
+        "y": 289,
+        "w": 55,
+        "h": 78
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "ear L",
+      "nameZh": "左耳（反视差景深）",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        0.555365296803653,
+        0.1408390410958904
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/ear_L.png",
+      "bounds": {
+        "x": 947,
+        "y": 289,
+        "w": 52,
+        "h": 80
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "face base",
+      "nameZh": "无耳脸部底模（四阶贝塞尔）",
+      "group": "head",
+      "zIndex": 14,
+      "pivot": [
+        0.5068493150684932,
+        0.1797945205479452
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./reiun/parts/face_base.png",
+      "bounds": {
+        "x": 788,
+        "y": 186,
+        "w": 195,
+        "h": 247
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "nose",
+      "nameZh": "鼻尖（高景深视差）",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        0.5099885844748858,
+        0.14726027397260275
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./reiun/parts/nose.png",
+      "bounds": {
+        "x": 882,
+        "y": 327,
+        "w": 23,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "eye R sclera",
+      "nameZh": "右眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        0.4800228310502283,
+        0.13227739726027396
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 812,
+        "y": 287,
+        "w": 58,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "eye L sclera",
+      "nameZh": "左眼眼白（蒙版）",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        0.536244292237443,
+        0.1327054794520548
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 912,
+        "y": 288,
+        "w": 55,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "eye R iris",
+      "nameZh": "右眼虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        0.4817351598173516,
+        0.13142123287671234
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./reiun/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 822,
+        "y": 283,
+        "w": 44,
+        "h": 48
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "eye L iris",
+      "nameZh": "左眼虹膜（果冻物理）",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        0.5339611872146118,
+        0.13184931506849315
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./reiun/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 914,
+        "y": 284,
+        "w": 43,
+        "h": 48
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "eye R highlight sub",
+      "nameZh": "右眼青光次高光",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        0.4865867579908676,
+        0.1350599315068493
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 843,
+        "y": 306,
+        "w": 19,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "eye L highlight sub",
+      "nameZh": "左眼青光次高光",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        0.538527397260274,
+        0.13548801369863014
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 934,
+        "y": 307,
+        "w": 19,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "eye R highlight main",
+      "nameZh": "右眼果冻主高光",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        0.4774543378995434,
+        0.1290667808219178
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 824,
+        "y": 290,
+        "w": 25,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "eye L highlight main",
+      "nameZh": "左眼果冻主高光",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        0.5302511415525114,
+        0.13013698630136986
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 917,
+        "y": 293,
+        "w": 24,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "eye R starry",
+      "nameZh": "右眼语核星芒（星星眼）",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        0.4817351598173516,
+        0.1327054794520548
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_R_starry.png",
+      "bounds": {
+        "x": 829,
+        "y": 293,
+        "w": 30,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "eye L starry",
+      "nameZh": "左眼语核星芒（星星眼）",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        0.5342465753424658,
+        0.1324914383561644
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_L_starry.png",
+      "bounds": {
+        "x": 921,
+        "y": 293,
+        "w": 30,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "eye R lashes lower",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        0.4788812785388128,
+        0.1372003424657534
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./reiun/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 818,
+        "y": 309,
+        "w": 42,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "eye L lashes lower",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        0.5368150684931506,
+        0.13741438356164384
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./reiun/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 919,
+        "y": 309,
+        "w": 43,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "eye R lashes upper",
+      "nameZh": "右眼上睫毛（路径变形）",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        0.4777397260273973,
+        0.12799657534246575
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 800,
+        "y": 277,
+        "w": 74,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "eye L lashes upper",
+      "nameZh": "左眼上睫毛（路径变形）",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        0.538527397260274,
+        0.1288527397260274
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 908,
+        "y": 280,
+        "w": 71,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "eye R crease",
+      "nameZh": "右眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        0.4825913242009132,
+        0.12564212328767124
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./reiun/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 814,
+        "y": 278,
+        "w": 63,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "eye L crease",
+      "nameZh": "左眼双眼皮褶皱",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        0.5345319634703196,
+        0.12585616438356165
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./reiun/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 906,
+        "y": 279,
+        "w": 61,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "eye R closed",
+      "nameZh": "右眼微笑闭眼",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        0.4777397260273973,
+        0.13398972602739725
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 802,
+        "y": 298,
+        "w": 70,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "eye L closed",
+      "nameZh": "左眼微笑闭眼",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        0.5379566210045662,
+        0.13398972602739725
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./reiun/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 907,
+        "y": 298,
+        "w": 71,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "mouth cavity",
+      "nameZh": "口腔内壁（蒙版）",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        0.507420091324201,
+        0.1622431506849315
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./reiun/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 854,
+        "y": 360,
+        "w": 71,
+        "h": 46
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "mouth tongue",
+      "nameZh": "舌头（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        0.507420091324201,
+        0.1622431506849315
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./reiun/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 858,
+        "y": 371,
+        "w": 62,
+        "h": 46
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "mouth teeth",
+      "nameZh": "上排牙齿（蒙版裁剪）",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        0.507420091324201,
+        0.1622431506849315
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./reiun/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 860,
+        "y": 361,
+        "w": 59,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "mouth lip open",
+      "nameZh": "张口唇线（A/I/E）",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        0.507420091324201,
+        0.1622431506849315
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./reiun/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 854,
+        "y": 362,
+        "w": 69,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "mouth pout",
+      "nameZh": "嘟嘴圆唇（O/U 专用）",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        0.507420091324201,
+        0.1622431506849315
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./reiun/parts/mouth_pout.png",
+      "bounds": {
+        "x": 868,
+        "y": 357,
+        "w": 43,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "mouth closed",
+      "nameZh": "闭口微笑唇线",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        0.507420091324201,
+        0.1622431506849315
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./reiun/parts/mouth_closed.png",
+      "bounds": {
+        "x": 866,
+        "y": 368,
+        "w": 45,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "brow R",
+      "nameZh": "右眉毛（三点曲线）",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        0.48087899543379,
+        0.1190068493150685
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./reiun/parts/brow_R.png",
+      "bounds": {
+        "x": 802,
+        "y": 262,
+        "w": 81,
+        "h": 32
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "brow L",
+      "nameZh": "左眉毛（三点曲线）",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        0.5371004566210046,
+        0.12007705479452055
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./reiun/parts/brow_L.png",
+      "bounds": {
+        "x": 906,
+        "y": 265,
+        "w": 70,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "expression_fx",
+      "name": "expression fx",
+      "nameZh": "表情色調與符號",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        0.507420091324201,
+        0.13184931506849315
+      ],
+      "meshCols": 20,
+      "meshRows": 16,
+      "src": "./reiun/parts/expression_fx.png",
+      "bounds": {
+        "x": 689,
+        "y": 156,
+        "w": 400,
+        "h": 288
+      },
+      "atlasGrid": 8,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "expression_eyes",
+      "name": "expression eyes",
+      "nameZh": "表情眼眉",
+      "group": "face",
+      "zIndex": 43,
+      "pivot": [
+        0.507420091324201,
+        0.13184931506849315
+      ],
+      "meshCols": 32,
+      "meshRows": 32,
+      "src": "./reiun/parts/expression_eyes.png",
+      "bounds": {
+        "x": 777,
+        "y": 204,
+        "w": 224,
+        "h": 136
+      },
+      "atlasGrid": 8,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "expression_mouth",
+      "name": "expression mouth",
+      "nameZh": "表情嘴型",
+      "group": "face",
+      "zIndex": 44,
+      "pivot": [
+        0.507420091324201,
+        0.1622431506849315
+      ],
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "./reiun/parts/expression_mouth.png",
+      "bounds": {
+        "x": 833,
+        "y": 339,
+        "w": 112,
+        "h": 80
+      },
+      "atlasGrid": 8,
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "hair side R",
+      "nameZh": "右侧发（独立三段摆）",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        0.4657534246575342,
+        0.09332191780821918
+      ],
+      "meshCols": 12,
+      "meshRows": 24,
+      "src": "./reiun/parts/hair_side_R.png",
+      "bounds": {
+        "x": 750,
+        "y": 136,
+        "w": 157,
+        "h": 514
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "hair side L",
+      "nameZh": "左侧发（独立三段摆）",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        0.553082191780822,
+        0.09332191780821918
+      ],
+      "meshCols": 12,
+      "meshRows": 24,
+      "src": "./reiun/parts/hair_side_L.png",
+      "bounds": {
+        "x": 891,
+        "y": 138,
+        "w": 167,
+        "h": 558
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "hair bangs",
+      "nameZh": "中刘海与头顶发冠",
+      "group": "hair",
+      "zIndex": 47,
+      "pivot": [
+        0.5062785388127854,
+        0.06592465753424658
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./reiun/parts/hair_bangs.png",
+      "bounds": {
+        "x": 714,
+        "y": 113,
+        "w": 310,
+        "h": 281
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ],
+  "expressions": [
+    {
+      "id": "01",
+      "nameZh": "堅定",
+      "name": "Determined"
+    },
+    {
+      "id": "02",
+      "nameZh": "失望",
+      "name": "Disappointed"
+    },
+    {
+      "id": "03",
+      "nameZh": "輕蔑",
+      "name": "Disdain"
+    },
+    {
+      "id": "04",
+      "nameZh": "厭惡",
+      "name": "Disgust"
+    },
+    {
+      "id": "05",
+      "nameZh": "微醺",
+      "name": "Drunk"
+    },
+    {
+      "id": "06",
+      "nameZh": "嫉妒",
+      "name": "Envy"
+    },
+    {
+      "id": "07",
+      "nameZh": "興奮",
+      "name": "Excited"
+    },
+    {
+      "id": "08",
+      "nameZh": "面無表情",
+      "name": "Expressionless"
+    },
+    {
+      "id": "09",
+      "nameZh": "扶額",
+      "name": "Facepalm"
+    },
+    {
+      "id": "10",
+      "nameZh": "慌亂害羞",
+      "name": "Flustered"
+    },
+    {
+      "id": "11",
+      "nameZh": "懊惱",
+      "name": "Frustrated"
+    },
+    {
+      "id": "12",
+      "nameZh": "皺眉",
+      "name": "Furrowed Brow"
+    },
+    {
+      "id": "13",
+      "nameZh": "咬牙扭臉",
+      "name": "Grimace"
+    },
+    {
+      "id": "14",
+      "nameZh": "內疚",
+      "name": "Guilt"
+    },
+    {
+      "id": "15",
+      "nameZh": "疲憊",
+      "name": "Exhausted"
+    },
+    {
+      "id": "16",
+      "nameZh": "銳利凝視",
+      "name": "Intense Stare"
+    },
+    {
+      "id": "17",
+      "nameZh": "害怕",
+      "name": "Scared"
+    },
+    {
+      "id": "18",
+      "nameZh": "恐慌",
+      "name": "Panicking"
+    },
+    {
+      "id": "19",
+      "nameZh": "擔憂",
+      "name": "Worried"
+    },
+    {
+      "id": "20",
+      "nameZh": "嚴肅",
+      "name": "Serious"
+    },
+    {
+      "id": "21",
+      "nameZh": "嘆氣",
+      "name": "Sigh"
+    },
+    {
+      "id": "22",
+      "nameZh": "睏倦",
+      "name": "Sleepy"
+    },
+    {
+      "id": "23",
+      "nameZh": "賭氣",
+      "name": "Sulking"
+    },
+    {
+      "id": "24",
+      "nameZh": "驚訝",
+      "name": "Surprised"
+    },
+    {
+      "id": "25",
+      "nameZh": "思考",
+      "name": "Thinking"
+    },
+    {
+      "id": "26",
+      "nameZh": "沉思",
+      "name": "Pensive"
+    },
+    {
+      "id": "27",
+      "nameZh": "V 形怒眉",
+      "name": "V-Shaped Eyebrows"
+    },
+    {
+      "id": "28",
+      "nameZh": "吃痛瞇眼",
+      "name": "Wince"
+    },
+    {
+      "id": "29",
+      "nameZh": "誇張大笑",
+      "name": "Exaggerated Laugh"
+    },
+    {
+      "id": "30",
+      "nameZh": "調皮壞笑",
+      "name": "Mischievous Smile"
+    },
+    {
+      "id": "31",
+      "nameZh": "手指撐笑",
+      "name": "Finger Smile"
+    },
+    {
+      "id": "32",
+      "nameZh": "強顏歡笑",
+      "name": "Forced Smile"
+    },
+    {
+      "id": "33",
+      "nameZh": "露齒笑",
+      "name": "Grin"
+    },
+    {
+      "id": "34",
+      "nameZh": "使壞咧嘴笑",
+      "name": "Mischievous Grin"
+    },
+    {
+      "id": "35",
+      "nameZh": "淡笑",
+      "name": "Light Smile"
+    },
+    {
+      "id": "36",
+      "nameZh": "悲傷微笑",
+      "name": "Sad Smile"
+    },
+    {
+      "id": "37",
+      "nameZh": "誘惑微笑",
+      "name": "Seductive Smile"
+    },
+    {
+      "id": "38",
+      "nameZh": "忍笑",
+      "name": "Stifled Laugh"
+    },
+    {
+      "id": "39",
+      "nameZh": "得意臉",
+      "name": "Doyagao"
+    },
+    {
+      "id": "40",
+      "nameZh": "歪嘴笑",
+      "name": "Smirk"
+    },
+    {
+      "id": "41",
+      "nameZh": "自滿",
+      "name": "Smug"
+    },
+    {
+      "id": "42",
+      "nameZh": "惡作劇笑",
+      "name": "Troll Face"
+    },
+    {
+      "id": "43",
+      "nameZh": "上尖括號眼微笑",
+      "name": "Caret-Eye Smile"
+    },
+    {
+      "id": "44",
+      "nameZh": "失色",
+      "name": "Color Drain"
+    },
+    {
+      "id": "45",
+      "nameZh": "驚恐",
+      "name": "Horrified"
+    },
+    {
+      "id": "46",
+      "nameZh": "尖叫",
+      "name": "Screaming"
+    },
+    {
+      "id": "47",
+      "nameZh": "啜泣",
+      "name": "Sobbing"
+    },
+    {
+      "id": "48",
+      "nameZh": "開心笑",
+      "name": "Happy"
+    },
+    {
+      "id": "49",
+      "nameZh": "受創呆滯",
+      "name": "Traumatized"
+    },
+    {
+      "id": "50",
+      "nameZh": "嚇得發白",
+      "name": "Turn Pale"
+    },
+    {
+      "id": "51",
+      "nameZh": "波浪嘴",
+      "name": "Wavy Mouth"
+    },
+    {
+      "id": "52",
+      "nameZh": "貓嘴",
+      "name": "Cat Mouth"
+    },
+    {
+      "id": "53",
+      "nameZh": "單眼眨眼",
+      "name": "Wink"
+    },
+    {
+      "id": "54",
+      "nameZh": "安靜害羞／靦腆",
+      "name": "Bashful"
+    },
+    {
+      "id": "55",
+      "nameZh": "臉紅嘴硬／害羞不悅",
+      "name": "Embarrassed Pout"
+    },
+    {
+      "id": "56",
+      "nameZh": "疑問／困惑",
+      "name": "Quizzical"
+    },
+    {
+      "id": "57",
+      "nameZh": "方塊眼淡定吐槽笑",
+      "name": "Deadpan Rectangle Eyes"
+    },
+    {
+      "id": "58",
+      "nameZh": "漫畫式擠眼驚呼",
+      "name": "Comic Squeezed-Eye Surprise"
+    },
+    {
+      "id": "59",
+      "nameZh": "螺旋眼暈眩",
+      "name": "Spiral-Eye Dizziness"
+    },
+    {
+      "id": "60",
+      "nameZh": "吐舌眨眼",
+      "name": "Tongue-Out Wink"
+    }
+  ]
+}
