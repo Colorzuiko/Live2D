@@ -1,0 +1,2001 @@
+{
+  "profile": "phebe45",
+  "modelName": "Phebe 45° ←",
+  "version": "2.3.0",
+  "artwork": "gemini-nano-banana-3",
+  "canvasWidth": 1024,
+  "canvasHeight": 1536,
+  "headPivot": [
+    0.46484375,
+    0.16796875
+  ],
+  "neckPivot": [
+    0.482421875,
+    0.18815104166666666
+  ],
+  "eyeRCenter": [
+    0.4384765625,
+    0.12239583333333333
+  ],
+  "eyeLCenter": [
+    0.4931640625,
+    0.1171875
+  ],
+  "mouthCenter": [
+    0.4609375,
+    0.15104166666666666
+  ],
+  "catalogs": {
+    "expression-catalog-60.md": "4747dc35941d1ee2ff985930822c2fe4f780ad81c4803453122bc561cec3003e"
+  },
+  "expressions": [
+    {
+      "id": "01",
+      "nameZh": "堅定",
+      "name": "Determined",
+      "prompt": "determined facial expression, steady forward gaze, slightly narrowed eyes, straight closed mouth, firm brows, controlled serious mood"
+    },
+    {
+      "id": "02",
+      "nameZh": "失望",
+      "name": "Disappointed",
+      "prompt": "disappointed expression, drooping eyelids, raised inner brows, small downturned mouth, subdued sad mood"
+    },
+    {
+      "id": "03",
+      "nameZh": "輕蔑",
+      "name": "Disdain",
+      "prompt": "disdainful side glance, half-lidded eyes, one brow lowered, tight flat mouth, aloof contempt"
+    },
+    {
+      "id": "04",
+      "nameZh": "厭惡",
+      "name": "Disgust",
+      "prompt": "disgusted expression, wrinkled nose, squinting eyes, raised upper lip, tense grimacing mouth"
+    },
+    {
+      "id": "05",
+      "nameZh": "微醺",
+      "name": "Drunk",
+      "prompt": "tipsy expression, flushed cheeks, half-lidded unfocused eyes, loose crooked smile, dreamy dazed mood"
+    },
+    {
+      "id": "06",
+      "nameZh": "嫉妒",
+      "name": "Envy",
+      "prompt": "jealous resentful expression, narrowed glare, tight frown, tense lowered brows, bitter mood"
+    },
+    {
+      "id": "07",
+      "nameZh": "興奮",
+      "name": "Excited",
+      "prompt": "excited expression, sparkling wide eyes, open happy mouth, lifted brows, bright eager smile"
+    },
+    {
+      "id": "08",
+      "nameZh": "面無表情",
+      "name": "Expressionless",
+      "prompt": "neutral expressionless face, naturally open eyes, relaxed eyelids and brows, small closed nearly straight mouth, calm unreactive gaze"
+    },
+    {
+      "id": "09",
+      "nameZh": "扶額",
+      "name": "Facepalm",
+      "prompt": "embarrassed resigned facial expression, lowered half-lidded gaze, slightly knitted inner brows, small tense downturned mouth, faint blush"
+    },
+    {
+      "id": "10",
+      "nameZh": "慌亂害羞",
+      "name": "Flustered",
+      "prompt": "flustered expression, intense blush, wide startled eyes, small worried open mouth, sweat drop"
+    },
+    {
+      "id": "11",
+      "nameZh": "懊惱",
+      "name": "Frustrated",
+      "prompt": "frustrated distressed expression, knitted brows with slightly raised inner ends, open uneasy eyes, small tense downturned mouth, subtle sweat drop, thwarted upset mood"
+    },
+    {
+      "id": "12",
+      "nameZh": "皺眉",
+      "name": "Furrowed Brow",
+      "prompt": "furrowed-brow glare, eyebrows tightly drawn together, narrowed eyes, flat stern mouth"
+    },
+    {
+      "id": "13",
+      "nameZh": "咬牙扭臉",
+      "name": "Grimace",
+      "prompt": "strained grimacing expression, tightly clenched exposed teeth, stretched tense mouth, furrowed brows, tense open eyes, visible cheek tension"
+    },
+    {
+      "id": "14",
+      "nameZh": "內疚",
+      "name": "Guilt",
+      "prompt": "guilty expression, downcast half-lidded eyes, raised inner brows, small sad mouth, faint blush"
+    },
+    {
+      "id": "15",
+      "nameZh": "疲憊",
+      "name": "Exhausted",
+      "prompt": "exhausted expression, heavy drooping eyelids, unfocused tired gaze, small parted mouth, drained mood"
+    },
+    {
+      "id": "16",
+      "nameZh": "銳利凝視",
+      "name": "Intense Stare",
+      "prompt": "focused intense expression, steady gaze from beneath slightly lowered brows, clear natural eyes, small firm closed mouth, composed determined mood, head orientation unchanged"
+    },
+    {
+      "id": "17",
+      "nameZh": "害怕",
+      "name": "Scared",
+      "prompt": "scared expression, wide eyes with small pupils, raised tense brows, uneven partly open trembling mouth, tears gathering along the lower eyelids, sweat drops"
+    },
+    {
+      "id": "18",
+      "nameZh": "恐慌",
+      "name": "Panicking",
+      "prompt": "panicked expression, wide circular eyes, high tense brows, mouth stretched wide open in alarm, tearful lower eyelids, sweat drops"
+    },
+    {
+      "id": "19",
+      "nameZh": "擔憂",
+      "name": "Worried",
+      "prompt": "worried expression, raised inner brows, uneasy downturned mouth, slight sweat drop, anxious gaze"
+    },
+    {
+      "id": "20",
+      "nameZh": "嚴肅",
+      "name": "Serious",
+      "prompt": "serious expression, steady forward gaze, straight mouth, slightly lowered brows, calm focused mood"
+    },
+    {
+      "id": "21",
+      "nameZh": "嘆氣",
+      "name": "Sigh",
+      "prompt": "sighing expression, relaxed half-lidded slightly downcast eyes, mildly weary brows, small softly rounded parted lips exhaling, resigned tired mood, optional small breath puff near the mouth"
+    },
+    {
+      "id": "22",
+      "nameZh": "睏倦",
+      "name": "Sleepy",
+      "prompt": "drowsy expression, heavy nearly closed eyelids, unfocused sleepy gaze, relaxed brows, small slack nearly closed mouth, quiet tired mood"
+    },
+    {
+      "id": "23",
+      "nameZh": "賭氣",
+      "name": "Sulking",
+      "prompt": "sulking pout, lowered knitted brows, narrowed slightly averted gaze, small tight downturned pouting mouth, quietly displeased mood, head orientation unchanged"
+    },
+    {
+      "id": "24",
+      "nameZh": "驚訝",
+      "name": "Surprised",
+      "prompt": "surprised expression, wide round eyes, lifted brows, rounded open mouth, sudden startled mood"
+    },
+    {
+      "id": "25",
+      "nameZh": "思考",
+      "name": "Thinking",
+      "prompt": "thinking expression, attentive eyes looking slightly upward or to the side, softly knitted brows, small gently pursed lips, contemplative mood"
+    },
+    {
+      "id": "26",
+      "nameZh": "沉思",
+      "name": "Pensive",
+      "prompt": "pensive expression, lowered eye gaze, faint frown, quiet reflective mood"
+    },
+    {
+      "id": "27",
+      "nameZh": "V 形怒眉",
+      "name": "V-Shaped Eyebrows",
+      "prompt": "angry determined expression with V-shaped eyebrows, intense narrowed eyes, firm flat mouth"
+    },
+    {
+      "id": "28",
+      "nameZh": "吃痛瞇眼",
+      "name": "Wince",
+      "prompt": "asymmetrical pained wincing expression, one eye squeezed shut and the other narrowed partly open, knitted uneven brows, small tight downturned mouth, tense cheek"
+    },
+    {
+      "id": "29",
+      "nameZh": "誇張大笑",
+      "name": "Exaggerated Laugh",
+      "prompt": "playful exuberant laughing expression, bright wide eyes, lively lifted brows, broad open laugh with a natural upper row of teeth, lifted cheeks, carefree comic excitement, natural facial proportions"
+    },
+    {
+      "id": "30",
+      "nameZh": "調皮壞笑",
+      "name": "Mischievous Smile",
+      "prompt": "gently mischievous expression, relaxed half-lidded eyes, subtly uneven brows, small knowing upturned smile with a hint of upper teeth, lighthearted teasing mood"
+    },
+    {
+      "id": "31",
+      "nameZh": "手指撐笑",
+      "name": "Finger Smile",
+      "prompt": "cheek-pushed closed-mouth smile, both mouth corners lifted into a broad curved line, gently raised cheeks, relaxed open eyes, playful cooperative mood"
+    },
+    {
+      "id": "32",
+      "nameZh": "強顏歡笑",
+      "name": "Forced Smile",
+      "prompt": "forced stretched toothy smile, exposed clenched teeth, tense raised mouth corners, worried eyes, slightly raised inner brows, visible discomfort beneath the smile"
+    },
+    {
+      "id": "33",
+      "nameZh": "露齒笑",
+      "name": "Grin",
+      "prompt": "cheerful toothy grin, naturally open smiling eyes, relaxed lifted brows, broad smile showing the front teeth, raised cheeks, pleased upbeat mood"
+    },
+    {
+      "id": "34",
+      "nameZh": "使壞咧嘴笑",
+      "name": "Mischievous Grin",
+      "prompt": "playful plotting grin, bright attentive eyes, slightly arched brows, broad toothy smile with naturally sized teeth, amused prankster mood, natural facial proportions"
+    },
+    {
+      "id": "35",
+      "nameZh": "淡笑",
+      "name": "Light Smile",
+      "prompt": "gentle light smile, relaxed eyes, soft brows, small closed-mouth smile, calm friendly mood"
+    },
+    {
+      "id": "36",
+      "nameZh": "悲傷微笑",
+      "name": "Sad Smile",
+      "prompt": "sad smile, raised inner brows, moist downturned eyes, tiny fragile smile, bittersweet mood"
+    },
+    {
+      "id": "37",
+      "nameZh": "誘惑微笑",
+      "name": "Seductive Smile",
+      "prompt": "alluring smile, half-lidded gaze, relaxed brows, subtle curved mouth, confident teasing mood"
+    },
+    {
+      "id": "38",
+      "nameZh": "忍笑",
+      "name": "Stifled Laugh",
+      "prompt": "stifled laugh, eyes closed with blush, compressed smiling lips, suppressed giggle"
+    },
+    {
+      "id": "39",
+      "nameZh": "得意臉",
+      "name": "Doyagao",
+      "prompt": "proud self-satisfied look, slight smug smile, relaxed half-lidded eyes, confident facial expression"
+    },
+    {
+      "id": "40",
+      "nameZh": "歪嘴笑",
+      "name": "Smirk",
+      "prompt": "smirking expression, one-sided smile, narrowed sideways eyes, raised brow, teasing confidence"
+    },
+    {
+      "id": "41",
+      "nameZh": "自滿",
+      "name": "Smug",
+      "prompt": "smug expression, small satisfied smile, half-lidded eyes, relaxed confident brows"
+    },
+    {
+      "id": "42",
+      "nameZh": "惡作劇笑",
+      "name": "Troll Face",
+      "prompt": "mischievous teasing expression, amused slightly narrowed eyes, uneven lifted brows, broad slightly asymmetric natural toothy smile, playful prankster satisfaction"
+    },
+    {
+      "id": "43",
+      "nameZh": "上尖括號眼微笑",
+      "name": "Caret-Eye Smile",
+      "prompt": "cute comic cheer, both closed eyes drawn as simple upward-pointing carets, tiny rounded omega-shaped mouth, soft blush, playful happy mood"
+    },
+    {
+      "id": "44",
+      "nameZh": "失色",
+      "name": "Color Drain",
+      "prompt": "color-drained shock, monochrome grey desaturated facial skin and lips, hollow wide eyes, slack small parted mouth, stunned lifeless mood"
+    },
+    {
+      "id": "45",
+      "nameZh": "驚恐",
+      "name": "Horrified",
+      "prompt": "strongly frightened expression, wide startled eyes, raised tense inner brows, open trembling mouth, tears gathering along the lower eyelids, comic alarm within natural facial proportions"
+    },
+    {
+      "id": "46",
+      "nameZh": "尖叫",
+      "name": "Screaming",
+      "prompt": "screaming expression, mouth stretched wide vertically in a shout, intense wide eyes, tense lifted brows, alarmed outcry"
+    },
+    {
+      "id": "47",
+      "nameZh": "啜泣",
+      "name": "Sobbing",
+      "prompt": "sobbing expression, eyes squeezed nearly shut with streaming tears, raised sorrowful inner brows, flushed cheeks, uneven open crying mouth, trembling lips, vulnerable sad mood"
+    },
+    {
+      "id": "48",
+      "nameZh": "開心笑",
+      "name": "Happy",
+      "prompt": "happy cheerful expression, naturally open bright eyes, relaxed gently lifted brows, open joyful smile with a little upper teeth visible, lifted cheeks, warm pleased mood"
+    },
+    {
+      "id": "49",
+      "nameZh": "受創呆滯",
+      "name": "Traumatized",
+      "prompt": "stunned traumatized expression, blank fixed open eyes, slightly raised tense inner brows, small slack parted mouth, sparse sweat drops, subdued frozen distress"
+    },
+    {
+      "id": "50",
+      "nameZh": "嚇得發白",
+      "name": "Turn Pale",
+      "prompt": "turning pale in shock, wide staring eyes with small pupils, distinct blue-grey stress band and vertical stress lines across the forehead and upper face, pale lower face, small tense trembling mouth"
+    },
+    {
+      "id": "51",
+      "nameZh": "波浪嘴",
+      "name": "Wavy Mouth",
+      "prompt": "nervous expression with a small horizontally wavy trembling mouth, raised worried inner brows, wide uneasy eyes, faint blush, hesitant anxious mood"
+    },
+    {
+      "id": "52",
+      "nameZh": "貓嘴",
+      "name": "Cat Mouth",
+      "prompt": "small rounded omega-shaped cat mouth, both mouth corners curled upward, soft blush, relaxed half-lidded eyes, playful self-satisfied mood"
+    },
+    {
+      "id": "53",
+      "nameZh": "單眼眨眼",
+      "name": "Wink",
+      "prompt": "playful friendly expression, both eyes fully open at rest, relaxed brows, small friendly smile, subtle blush; during a wink only one fixed eye closes and reopens while the other eye stays fully open"
+    },
+    {
+      "id": "54",
+      "nameZh": "安靜害羞／靦腆",
+      "name": "Bashful",
+      "prompt": "bashful expression, soft slightly averted gaze, warm blushing cheeks, gently raised inner brows, small shy smile or slightly parted lips, quiet hesitant mood"
+    },
+    {
+      "id": "55",
+      "nameZh": "臉紅嘴硬／害羞不悅",
+      "name": "Embarrassed Pout",
+      "prompt": "embarrassed pout, blushing cheeks, slightly lowered brows, restrained narrowed gaze, small tightly closed pouting mouth, defensive bashful mood"
+    },
+    {
+      "id": "56",
+      "nameZh": "疑問／困惑",
+      "name": "Quizzical",
+      "prompt": "quizzical expression, slightly raised uneven brows, questioning focused gaze, small rounded or gently closed mouth, mild puzzled mood"
+    },
+    {
+      "id": "57",
+      "nameZh": "方塊眼淡定吐槽笑",
+      "name": "Deadpan Rectangle Eyes",
+      "prompt": "deadpan comic expression, eyes drawn as short solid horizontal black rectangles, relaxed brows, tiny dry amused smile, understated resigned mood"
+    },
+    {
+      "id": "58",
+      "nameZh": "漫畫式擠眼驚呼",
+      "name": "Comic Squeezed-Eye Surprise",
+      "prompt": "comic startled exclamation, eyes squeezed into bold inward-pointing greater-than and less-than shapes, small open O-shaped mouth, lifted brows, brief surprised reaction"
+    },
+    {
+      "id": "59",
+      "nameZh": "螺旋眼暈眩",
+      "name": "Spiral-Eye Dizziness",
+      "prompt": "dizzy comic expression, both eyes drawn as clear spirals, tense uneven brows, open square-shaped mouth, faint cheek hatching, overwhelmed disoriented mood"
+    },
+    {
+      "id": "60",
+      "nameZh": "吐舌眨眼",
+      "name": "Tongue-Out Wink",
+      "prompt": "cheeky playful expression, both eyes fully open and a small closed playful smile at rest, lively brows, subtle blush; during a wink only one fixed eye closes and reopens while the other eye stays fully open; mouth action begins closed, then tongue tip, partial extension and longest extension across three stages"
+    }
+  ],
+  "parts": [
+    {
+      "id": "wispR",
+      "src": "./phebe/leftwispR.png",
+      "name": "Right flyaway",
+      "nameZh": "右細髮",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 26,
+      "meshRows": 41,
+      "bounds": {
+        "x": 333.395,
+        "y": 192.19999999999996,
+        "w": 126.65799999999999,
+        "h": 201.60699999999997
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "wispL",
+      "src": "./phebe/leftwispL.png",
+      "name": "Left flyaway",
+      "nameZh": "左細髮",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 26,
+      "meshRows": 50,
+      "bounds": {
+        "x": 585.885,
+        "y": 157.89999999999998,
+        "w": 126.65799999999999,
+        "h": 246.34399999999994
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ribbonR",
+      "src": "./phebe/leftribbonR.png",
+      "name": "Right flowing lock",
+      "nameZh": "右外層長髮",
+      "group": "hair",
+      "zIndex": 2,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 20,
+      "meshRows": 43,
+      "bounds": {
+        "x": 261.4,
+        "y": 184.49999999999997,
+        "w": 219.79999999999998,
+        "h": 470.4
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ribbonL",
+      "src": "./phebe/leftribbonL.png",
+      "name": "Left flowing lock",
+      "nameZh": "左外層長髮",
+      "group": "hair",
+      "zIndex": 3,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 25,
+      "meshRows": 54,
+      "bounds": {
+        "x": 512,
+        "y": 71.1,
+        "w": 266.7,
+        "h": 592.9
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "rearR",
+      "src": "./phebe/leftrearR.png",
+      "name": "Right back hair",
+      "nameZh": "右後髮",
+      "group": "hair",
+      "zIndex": 4,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 24,
+      "meshRows": 40,
+      "bounds": {
+        "x": 199.8,
+        "y": 211.1,
+        "w": 263.9,
+        "h": 439.59999999999997
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "rearL",
+      "src": "./phebe/leftrearL.png",
+      "name": "Left back hair",
+      "nameZh": "左後髮",
+      "group": "hair",
+      "zIndex": 5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 22,
+      "meshRows": 42,
+      "bounds": {
+        "x": 549.8,
+        "y": 211.79999999999998,
+        "w": 240.1,
+        "h": 451.49999999999994
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "costume",
+      "src": "./phebe/leftcostume.png",
+      "name": "Head and body",
+      "nameZh": "頭部與身體",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 59,
+      "meshRows": 138,
+      "bounds": {
+        "x": 184.40000000000003,
+        "y": 5.999999999999986,
+        "w": 639.8,
+        "h": 1517.6
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lockR",
+      "src": "./phebe/leftlockR.png",
+      "name": "Right sidelock",
+      "nameZh": "右肩前髮",
+      "group": "hair",
+      "zIndex": 7,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 11,
+      "meshRows": 25,
+      "bounds": {
+        "x": 361.5,
+        "y": 220.89999999999995,
+        "w": 116.89999999999999,
+        "h": 264.59999999999997
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lockL",
+      "src": "./phebe/leftlockL.png",
+      "name": "Left sidelock",
+      "nameZh": "左肩前髮",
+      "group": "hair",
+      "zIndex": 8,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 11,
+      "meshRows": 30,
+      "bounds": {
+        "x": 460.2,
+        "y": 162.79999999999998,
+        "w": 113.39999999999999,
+        "h": 322.7
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "tone",
+      "src": "./phebe/lefttone.png",
+      "name": "Face tint",
+      "nameZh": "臉部色調",
+      "group": "face",
+      "zIndex": 9,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 13,
+      "meshRows": 13,
+      "bounds": {
+        "x": 428,
+        "y": 123.6,
+        "w": 140,
+        "h": 139.29999999999998
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_0",
+      "src": "./phebe/leftOpen0.png",
+      "name": "Right eye · open",
+      "nameZh": "右眼 · 睜眼",
+      "group": "face",
+      "zIndex": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_1",
+      "src": "./phebe/leftLid0_1.png",
+      "name": "Right eye · sparkle",
+      "nameZh": "右眼 · 星光眼",
+      "group": "face",
+      "zIndex": 11,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_2",
+      "src": "./phebe/leftLid0_2.png",
+      "name": "Right eye · surprise",
+      "nameZh": "右眼 · 驚訝",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_3",
+      "src": "./phebe/leftLid0_3.png",
+      "name": "Right eye · blank",
+      "nameZh": "右眼 · 失神",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_4",
+      "src": "./phebe/leftLid0_4.png",
+      "name": "Right eye · downcast",
+      "nameZh": "右眼 · 垂眼",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_5",
+      "src": "./phebe/leftLid0_5.png",
+      "name": "Right eye · half closed",
+      "nameZh": "右眼 · 半閉",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_6",
+      "src": "./phebe/leftLid0_6.png",
+      "name": "Right eye · almost closed",
+      "nameZh": "右眼 · 微開",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_7",
+      "src": "./phebe/leftLid0_7.png",
+      "name": "Right eye · closed",
+      "nameZh": "右眼 · 閉眼",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_8",
+      "src": "./phebe/leftLid0_8.png",
+      "name": "Right eye · angry",
+      "nameZh": "右眼 · 怒視",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_9",
+      "src": "./phebe/leftLid0_9.png",
+      "name": "Right eye · watery",
+      "nameZh": "右眼 · 淚眼",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_10",
+      "src": "./phebe/leftLid0_10.png",
+      "name": "Right eye · sidelong",
+      "nameZh": "右眼 · 斜睨",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid0_11",
+      "src": "./phebe/leftLid0_11.png",
+      "name": "Right eye · smiling",
+      "nameZh": "右眼 · 笑瞇眼",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_0",
+      "src": "./phebe/leftOpen1.png",
+      "name": "Left eye · open",
+      "nameZh": "左眼 · 睜眼",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_1",
+      "src": "./phebe/leftLid1_1.png",
+      "name": "Left eye · sparkle",
+      "nameZh": "左眼 · 星光眼",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_2",
+      "src": "./phebe/leftLid1_2.png",
+      "name": "Left eye · surprise",
+      "nameZh": "左眼 · 驚訝",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_3",
+      "src": "./phebe/leftLid1_3.png",
+      "name": "Left eye · blank",
+      "nameZh": "左眼 · 失神",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_4",
+      "src": "./phebe/leftLid1_4.png",
+      "name": "Left eye · downcast",
+      "nameZh": "左眼 · 垂眼",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_5",
+      "src": "./phebe/leftLid1_5.png",
+      "name": "Left eye · half closed",
+      "nameZh": "左眼 · 半閉",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_6",
+      "src": "./phebe/leftLid1_6.png",
+      "name": "Left eye · almost closed",
+      "nameZh": "左眼 · 微開",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_7",
+      "src": "./phebe/leftLid1_7.png",
+      "name": "Left eye · closed",
+      "nameZh": "左眼 · 閉眼",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_8",
+      "src": "./phebe/leftLid1_8.png",
+      "name": "Left eye · angry",
+      "nameZh": "左眼 · 怒視",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_9",
+      "src": "./phebe/leftLid1_9.png",
+      "name": "Left eye · watery",
+      "nameZh": "左眼 · 淚眼",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_10",
+      "src": "./phebe/leftLid1_10.png",
+      "name": "Left eye · sidelong",
+      "nameZh": "左眼 · 斜睨",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lid1_11",
+      "src": "./phebe/leftLid1_11.png",
+      "name": "Left eye · smiling",
+      "nameZh": "左眼 · 笑瞇眼",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 10,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_10",
+      "src": "./phebe/left_e10.png",
+      "name": "Right blush",
+      "nameZh": "右紅暈",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_3",
+      "src": "./phebe/leftBrow0.png",
+      "name": "Right brow",
+      "nameZh": "右眉毛",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_8",
+      "src": "./phebe/left_e8.png",
+      "name": "Right tear",
+      "nameZh": "右淚珠",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_9",
+      "src": "./phebe/left_e9.png",
+      "name": "Right sweat",
+      "nameZh": "右汗滴",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_11",
+      "src": "./phebe/left_e11.png",
+      "name": "Right glint",
+      "nameZh": "右星光",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_stream",
+      "src": "./phebe/left_stream.png",
+      "name": "Right tear stream",
+      "nameZh": "右淚痕",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_10",
+      "src": "./phebe/left_e10.png",
+      "name": "Left blush",
+      "nameZh": "左紅暈",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_3",
+      "src": "./phebe/leftBrow1.png",
+      "name": "Left brow",
+      "nameZh": "左眉毛",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_8",
+      "src": "./phebe/left_e8.png",
+      "name": "Left tear",
+      "nameZh": "左淚珠",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_9",
+      "src": "./phebe/left_e9.png",
+      "name": "Left sweat",
+      "nameZh": "左汗滴",
+      "group": "face",
+      "zIndex": 43,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_11",
+      "src": "./phebe/left_e11.png",
+      "name": "Left glint",
+      "nameZh": "左星光",
+      "group": "face",
+      "zIndex": 44,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_stream",
+      "src": "./phebe/left_stream.png",
+      "name": "Left tear stream",
+      "nameZh": "左淚痕",
+      "group": "face",
+      "zIndex": 45,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "fringeR",
+      "src": "./phebe/leftfringeR.png",
+      "name": "Right bangs",
+      "nameZh": "右側瀏海",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 16,
+      "meshRows": 31,
+      "bounds": {
+        "x": 409.40625,
+        "y": 74.6,
+        "w": 78.47656249999999,
+        "h": 152.03125
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "fringeL",
+      "src": "./phebe/leftfringeL.png",
+      "name": "Left bangs",
+      "nameZh": "左側瀏海",
+      "group": "hair",
+      "zIndex": 47,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 19,
+      "meshRows": 32,
+      "bounds": {
+        "x": 477.765625,
+        "y": 67.7640625,
+        "w": 91.60156249999999,
+        "h": 157.5
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "fringeC",
+      "src": "./phebe/leftfringeC.png",
+      "name": "Center bangs",
+      "nameZh": "中央瀏海",
+      "group": "hair",
+      "zIndex": 48,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 14,
+      "meshRows": 24,
+      "bounds": {
+        "x": 436.75,
+        "y": 72.4125,
+        "w": 65.8984375,
+        "h": 119.49218749999999
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_6",
+      "src": "./phebe/left_e6.png",
+      "name": "Right spiral",
+      "nameZh": "右螺旋眼",
+      "group": "face",
+      "zIndex": 49,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_7",
+      "src": "./phebe/left_e7.png",
+      "name": "Right angle",
+      "nameZh": "右尖括號眼",
+      "group": "face",
+      "zIndex": 50,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_ink",
+      "src": "./phebe/left_ink.png",
+      "name": "Right rectangle",
+      "nameZh": "右方塊眼",
+      "group": "face",
+      "zIndex": 51,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_6",
+      "src": "./phebe/left_e6.png",
+      "name": "Left spiral",
+      "nameZh": "左螺旋眼",
+      "group": "face",
+      "zIndex": 52,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_7",
+      "src": "./phebe/left_e7.png",
+      "name": "Left angle",
+      "nameZh": "左尖括號眼",
+      "group": "face",
+      "zIndex": 53,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_ink",
+      "src": "./phebe/left_ink.png",
+      "name": "Left rectangle",
+      "nameZh": "左方塊眼",
+      "group": "face",
+      "zIndex": 54,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye0_caret",
+      "src": "./phebe/left_caret.png",
+      "name": "Right caret",
+      "nameZh": "右笑眼符號",
+      "group": "face",
+      "zIndex": 55,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye1_caret",
+      "src": "./phebe/left_caret.png",
+      "name": "Left caret",
+      "nameZh": "左笑眼符號",
+      "group": "face",
+      "zIndex": 56,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip0",
+      "src": "./phebe/left_m0.png",
+      "name": "Mouth · neutral",
+      "nameZh": "嘴型 · 平嘴",
+      "group": "face",
+      "zIndex": 57,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip1",
+      "src": "./phebe/left_m1.png",
+      "name": "Mouth · smile",
+      "nameZh": "嘴型 · 微笑",
+      "group": "face",
+      "zIndex": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip2",
+      "src": "./phebe/left_m2.png",
+      "name": "Mouth · frown",
+      "nameZh": "嘴型 · 皺嘴",
+      "group": "face",
+      "zIndex": 59,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip3",
+      "src": "./phebe/left_m3.png",
+      "name": "Mouth · wavy",
+      "nameZh": "嘴型 · 波浪嘴",
+      "group": "face",
+      "zIndex": 60,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip4",
+      "src": "./phebe/left_m4.png",
+      "name": "Mouth · parted",
+      "nameZh": "嘴型 · 微張",
+      "group": "face",
+      "zIndex": 61,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip5",
+      "src": "./phebe/left_m5.png",
+      "name": "Mouth · talking",
+      "nameZh": "嘴型 · 說話",
+      "group": "face",
+      "zIndex": 62,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip6",
+      "src": "./phebe/left_m6.png",
+      "name": "Mouth · laughter",
+      "nameZh": "嘴型 · 大笑",
+      "group": "face",
+      "zIndex": 63,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip7",
+      "src": "./phebe/left_m7.png",
+      "name": "Mouth · round",
+      "nameZh": "嘴型 · 圓嘴",
+      "group": "face",
+      "zIndex": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip8",
+      "src": "./phebe/left_m8.png",
+      "name": "Mouth · clenched",
+      "nameZh": "嘴型 · 咬牙",
+      "group": "face",
+      "zIndex": 65,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip9",
+      "src": "./phebe/left_m9.png",
+      "name": "Mouth · grin",
+      "nameZh": "嘴型 · 露齒笑",
+      "group": "face",
+      "zIndex": 66,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip10",
+      "src": "./phebe/left_m10.png",
+      "name": "Mouth · worried",
+      "nameZh": "嘴型 · 擔憂",
+      "group": "face",
+      "zIndex": 67,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip11",
+      "src": "./phebe/left_m11.png",
+      "name": "Mouth · scream",
+      "nameZh": "嘴型 · 尖叫",
+      "group": "face",
+      "zIndex": 68,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip12",
+      "src": "./phebe/left_m12.png",
+      "name": "Mouth · cat",
+      "nameZh": "嘴型 · 貓嘴",
+      "group": "face",
+      "zIndex": 69,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip13",
+      "src": "./phebe/left_m13.png",
+      "name": "Mouth · tongue",
+      "nameZh": "嘴型 · 吐舌",
+      "group": "face",
+      "zIndex": 70,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip14",
+      "src": "./phebe/left_m14.png",
+      "name": "Mouth · square",
+      "nameZh": "嘴型 · 方嘴",
+      "group": "face",
+      "zIndex": 71,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "lip15",
+      "src": "./phebe/left_m15.png",
+      "name": "Mouth · pout",
+      "nameZh": "嘴型 · 噘嘴",
+      "group": "face",
+      "zIndex": 72,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}
