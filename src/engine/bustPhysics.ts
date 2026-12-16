@@ -90,7 +90,7 @@ interface Garment {
 }
 
 // Model-space coordinates in each source rig. Positive X is viewer-right.
-const garments: Record<StudioCharacter['id'], Garment> = {
+const garments: Partial<Record<StudioCharacter['id'], Garment>> = {
   reiun: {
     centerX: 887, centerY: 657, spacing: 78, radiusX: 130, radiusY: 142,
     layers: { body_inner: 1, bow: 0.32 },
@@ -108,7 +108,7 @@ const garments: Record<StudioCharacter['id'], Garment> = {
 export function bustWeights(rig: RigManifest, id: string, vertices: Float32Array) {
   const region = garments[rig.profile ?? 'langcore'];
   const influence = region?.layers[id];
-  if (typeof influence !== 'number' || influence <= 0) return undefined;
+  if (!region || typeof influence !== 'number' || influence <= 0) return undefined;
   const weights = new Float32Array(vertices.length);
   const scale = region.radiusY * 0.078 * influence;
   for (let i = 0; i < vertices.length; i += 2) {

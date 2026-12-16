@@ -89,6 +89,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
   const zuiko = manifest?.profile === 'zuiko';
   const reiun = manifest?.profile === 'reiun';
+  const phebe = manifest?.profile?.startsWith('phebe');
+  React.useEffect(() => {
+    if (phebe && partFilter === 'accessory') setPartFilter('all');
+  }, [phebe, partFilter]);
   const sortedParts: Live2DPartMeta[] = manifest
     ? [...manifest.parts]
         .sort((a, b) => b.zIndex - a.zIndex)
@@ -160,8 +164,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </button>
             </div>
 
-            {PARAM_GROUPS.map((group) => {
-              const items = PARAM_DEFINITIONS.filter((d) => d.group === group.id && ((zuiko || reiun) ? !d.id.startsWith('ParamCatEar') : true) && (zuiko || d.id !== 'ParamBinocularSwing'));
+            {PARAM_GROUPS.filter(g => !phebe || ['eyes','brows','mouth','body'].includes(g.id)).map((group) => {
+              const items = PARAM_DEFINITIONS.filter((d) => d.group === group.id && (!phebe || !d.id.startsWith('ParamArm')) && ((zuiko || reiun) ? !d.id.startsWith('ParamCatEar') : true) && (zuiko || d.id !== 'ParamBinocularSwing'));
               const isCollapsed = !!collapsed[group.id];
               return (
                 <div
@@ -232,6 +236,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
             <div className="flex items-center gap-1 flex-wrap pb-0.5">
               {PART_FILTERS.map((f) => {
+                if (phebe && f.id === 'accessory') return null;
                 const active = partFilter === f.id;
                 const filterLabel =
                   f.id === 'all'
@@ -381,7 +386,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   { key: 'bustEnabled', title: t.bustEnabled },
                   { key: 'breathEnabled', title: t.autoBreath },
                   { key: 'autoBlink', title: t.autoBlink },
-                  ...(zuiko || reiun ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
+                  ...(zuiko || reiun || phebe ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
                 ] as const
               ).map((item) => {
                 const on = physicsConfig[item.key];
@@ -424,8 +429,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 border: '1px solid var(--md-sys-color-outline-variant)',
               }}
             >
+              <>
               <BustControls config={physicsConfig} onChange={onChangePhysics} />
-              <StudioSlider
+              {!phebe && <StudioSlider
                 label={t.eyeJelly}
                 value={physicsConfig.eyeJellyIntensity}
                 min={0}
@@ -433,7 +439,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 step={0.05}
                 defaultValue={1.15}
                 onChange={(v) => onChangePhysics({ eyeJellyIntensity: v })}
-              />
+              />}
               <StudioSlider
                 label={t.clothIntensity}
                 value={physicsConfig.clothIntensity}
@@ -443,6 +449,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 defaultValue={1.15}
                 onChange={(v) => onChangePhysics({ clothIntensity: v })}
               />
+              {phebe && <StudioSlider label={t.bangsFlow} value={physicsConfig.bangsFlow ?? 1} min={0} max={1.5} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ bangsFlow: v })} />}
+              {phebe && <StudioSlider label={t.strandFlow} value={physicsConfig.strandFlow ?? 1} min={0} max={1.5} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ strandFlow: v })} />}
               <StudioSlider
                 label={t.hairStiffness}
                 value={physicsConfig.hairStiffness}
@@ -461,7 +469,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 defaultValue={0.72}
                 onChange={(v) => onChangePhysics({ hairDamping: v })}
               />
-              {!reiun && <StudioSlider
+              {!reiun && !phebe && <StudioSlider
                 label={zuiko ? t.paramLabels.ParamBinocularSwing : t.earBounce}
                 value={physicsConfig.earBounce}
                 min={0}
@@ -479,6 +487,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 defaultValue={1.0}
                 onChange={(v) => onChangePhysics({ breathSpeed: v })}
               />
+              {phebe && <StudioSlider label={t.paramLabels.ParamBreath} value={physicsConfig.breathAmp} min={0} max={1.4} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ breathAmp: v })} />}
+              </>
               <StudioSlider
                 label={t.blinkInterval}
                 value={physicsConfig.blinkInterval}
@@ -492,7 +502,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </div>
           </div>
         )}
-        {tab === 'speech' && <SpeechPanel characterName={zuiko || reiun ? manifest?.modelName : undefined} />}
+        {tab === 'speech' && <SpeechPanel characterName={zuiko || reiun || phebe ? manifest?.modelName : undefined} />}
       </div>
     </aside>
 

@@ -1,3 +1,4 @@
+import { phebePose } from './phebe';
 import type { PerformanceFrame } from './expressions';
 import { applyBustMotion, bustWeights } from './bustPhysics';
 import { zuikoPose } from './zuiko';
@@ -128,7 +129,13 @@ void main() {
     c.rgb = mix(c.rgb, vec3(1.0, 0.44, 0.54), clamp(blush, 0.0, 0.48));
   }
 
-  if (u_cheekBlush < 0.0) {
+  if (u_cheekBlush < -1.5) {
+    // Phebe 50, forehead stress shading confined to the skin cutout.
+    float band = 1.0 - smoothstep(0.28, 0.58, v_uv.y);
+    float lines = pow(max(0.0,cos(v_uv.x * 136.0)), 6.0);
+    c.rgb = mix(c.rgb, vec3(0.97,0.94,0.92), 0.36);
+    c.rgb = mix(c.rgb,vec3(0.23,0.31,0.49),band*(0.58+0.34*lines));
+  } else if (u_cheekBlush < 0.0) {
     float grey = dot(c.rgb, vec3(0.299, 0.587, 0.114));
     c.rgb = mix(c.rgb, vec3(grey) * vec3(0.88, 0.86, 0.92), -u_cheekBlush);
   }
@@ -249,12 +256,12 @@ export class Live2DWebGLRenderer {
     this.uMode = gl.getUniformLocation(this.program, 'u_mode');
   }
 
-  public async loadRig(manifest: RigManifest): Promise<void> {
+  public async loadRig(manifest: RigManifest, signal?: AbortSignal): Promise<void> {
     const gl = this.gl;
     const revision = ++this.loadRevision;
     const sorted = [...manifest.parts].sort((a, b) => a.zIndex - b.zIndex);
     const images = await Promise.all(sorted.map((p) => loadImage(p.src)));
-    if (this.disposed || revision !== this.loadRevision) return;
+    if (signal?.aborted || this.disposed || revision !== this.loadRevision) return;
     // Cleanly release GPU resources from any previous character before hot-swapping
     for (const old of this.parts) {
       gl.deleteTexture(old.texture);
@@ -1117,6 +1124,8 @@ export class Live2DWebGLRenderer {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const timeSec = performance.now() / 1000;
+    const phebe = manifest.profile?.startsWith('phebe')
+      ? phebePose(manifest.profile === 'phebe45',params,timeSec,action) : undefined;
     if (manifest.profile !== 'reiun') action = undefined;
     this.openLeft = params.ParamEyeLOpen;
     this.openRight = params.ParamEyeROpen;
@@ -1133,7 +1142,9 @@ export class Live2DWebGLRenderer {
     >();
     for (const part of this.parts) {
       const { id, atlasGrid } = part.meta;
-      const st = this.deformPart(part, params, manifest, timeSec, pose);
+      const st = phebe ? phebe(id,part.basePositions,part.deformedPositions)
+        : this.deformPart(part, params, manifest, timeSec, pose);
+      if (phebe) st.opacity *= part.meta.opacity;
       if (part.bustWeights) applyBustMotion(part.deformedPositions, part.bustWeights, params);
       const weight = action?.previous ? 1 : action?.strength ?? 0;
       if (atlasGrid) {

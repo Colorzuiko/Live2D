@@ -73,14 +73,20 @@ export interface PartRect {
 }
 
 export interface StudioCharacter {
-  id: 'langcore' | 'zuiko' | 'reiun';
+  id: 'langcore' | 'zuiko' | 'reiun' | 'phebe' | 'phebe45';
   name: string;
   studioTitle: string;
   rigUrl: string;
 }
 
+export function isPhebe(id?: StudioCharacter['id']) {
+  return id === 'phebe' || id === 'phebe45';
+}
+
 export const STUDIO_CHARACTERS: StudioCharacter[] = [
   { id: 'zuiko', name: 'Zuiko', studioTitle: 'Zuiko Studio', rigUrl: './zuiko/rig.json' },
+  { id: 'phebe', name: 'Phebe', studioTitle: 'Phebe Studio', rigUrl: './phebe/front.json' },
+  { id: 'phebe45', name: 'Phebe 45° ←', studioTitle: 'Phebe 45°', rigUrl: './phebe/left.json' },
   { id: 'reiun', name: 'Reiun', studioTitle: 'Reiun Studio', rigUrl: './reiun/rig.json' },
   { id: 'langcore', name: '语核酱', studioTitle: '语核酱 Studio', rigUrl: './model/rig.json' },
 ];
@@ -142,6 +148,8 @@ export interface VowelPreset {
 export interface PhysicsConfig {
   enabled: boolean;
   hairStiffness: number;
+  bangsFlow?: number;
+  strandFlow?: number;
   hairDamping: number;
   eyeJellyIntensity: number;
   clothIntensity: number;

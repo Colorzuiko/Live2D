@@ -2,7 +2,7 @@
 
 **[直接在瀏覽器體驗 Zuiko](https://colorzuiko.github.io/Live2D/)**　使用支援 WebGL2 的瀏覽器。移動游標或在畫面上拖曳即可互動，點選「展示」可觀看自動演出。只有使用面捕或音捕時才需要攝影機或麥克風權限。
 
-Zuiko 是以 47 個透明圖層組成的互動角色。工作台在瀏覽器以 WebGL2 變形、合成圖層，支援游標跟隨、鏡頭面捕、語音嘴型及手動調整。左上角可切換 Zuiko、Reiun 和原版 LangCore 角色。
+Zuiko 是以 47 個透明圖層組成的互動角色。工作台在瀏覽器以 WebGL2 變形、合成圖層，支援游標跟隨、鏡頭面捕、語音嘴型及手動調整。左上角可切換 Zuiko、Phebe、Reiun 和原版 LangCore 角色。
 
 ![Zuiko 工作台桌面預覽](docs/zuiko-desktop.png)
 
@@ -16,6 +16,18 @@ npm run dev -- --host 127.0.0.1
 ```
 
 執行 `npm run build` 可產生 `dist/`，再用 `npm run preview -- --host 127.0.0.1` 預覽。macOS 使用者完成建置後，也可在已安裝 Python 3 的環境下雙擊 `Zuiko Studio.command` 開啟本機工作台。
+
+## Phebe 2.3 雙角度立繪
+
+[開啟正面](https://colorzuiko.github.io/Live2D/?character=phebe) · [開啟左向 45°](https://colorzuiko.github.io/Live2D/?character=phebe45) · [查看兩套髮層](docs/phebe-hair.png)
+
+![Phebe 淡笑表情的正面和左向 45° 預覽](docs/phebe-views.png)
+
+在左上角選 **Phebe**。桌面在左側「表情」標題旁切換「正面」與「左 45°」，手機先打開底部的「表情」。兩個角度共用 01–60 表情清單。可搜尋編號、中文或英文名稱，按 Enter 套用。切換角度會保留表情、連播、搜尋、縮放及手動參數。兩個角度的貼圖彼此獨立，圖層可見度和透明度依角度分開記錄。選擇其他角色後，工作台會重設表情。
+
+本機工作台網址可以加上 `?character=phebe` 或 `?character=phebe45`。角度切換會更新網址。重新整理後保留朝向，從預設表情開始。載入後可呼叫 `window.phebe.play(35)`、`window.phebe.active`、`window.phebe.list()` 和 `window.phebe.reset()`。
+
+[正面](public/phebe/front.json) 和 [左向](public/phebe/left.json) 使用獨立立繪和共用的[五官動畫控制](src/engine/phebe.ts)。支援視線、眨眼、嘴型和說話，並透過[待機控制](src/engine/phebeMotion.ts)帶動肩頸起伏、頭髮、身體擺動及胸部回彈。「圖層 → 頭髮」可分別預覽及調整每個角度的 11 個髮層。「物理」面板可獨立調節「瀏海擺幅」和「長髮飄動」或關閉待機動態。表情不附帶手勢。53、60 在播放時只閉合角色左眼。圖層面板的左右依角色自身判定。
 
 ## Reiun 的 60 個表情
 
@@ -51,7 +63,7 @@ window.reiun.reset()     // 恢復預設
 
 ## 胸部晃動
 
-在桌面右側或手機底部選「物理」，開啟「物理引擎」及「胸部晃動」。切到「展示」或上下移動游標，觀察動作停下後的回彈。Reiun、Zuiko 和 LangCore 共用控制項，角色切換時清除前一個角色的慣性。桌面雙擊滑桿可恢復預設值。
+在桌面右側或手機底部選「物理」，開啟「物理引擎」及「胸部晃動」。切到「展示」或上下移動游標，觀察動作停下後的回彈。Phebe、Reiun、Zuiko 和 LangCore 共用控制項，角色切換時清除前一個角色的慣性。桌面雙擊滑桿可恢復預設值。
 
 | 控制項 | 預設 | 效果 |
 | --- | --- | --- |
@@ -72,5 +84,5 @@ window.reiun.reset()     // 恢復預設
 本專案以 [Misakago/langcore-live2d-studio 的 48d1f52 版本](https://github.com/Misakago/langcore-live2d-studio/tree/48d1f52443e6e34fe2fb3dc77a8881f757ec4b5d) 為基礎，加入 Zuiko 的模型、動作綁定及角色切換。原版說明收錄於 [README.upstream.md](README.upstream.md)。
 
 - 工作台程式碼沿用 [AGPL-3.0](LICENSE)。[LICENSE-MIT](LICENSE-MIT) 保留本儲存庫建立時的 MIT 文件，不取代上游授權。
-- 原版角色、展示素材及第三方資源的條款見 [ASSETS_LICENSE.md](ASSETS_LICENSE.md)。Zuiko 角色圖層與展示圖另列於 `public/zuiko/` 和 `docs/zuiko-*.png`，不屬於原版 LangCore 素材。
+- 原版角色、展示素材及第三方資源的條款見 [ASSETS_LICENSE.md](ASSETS_LICENSE.md)。Zuiko、Reiun 和 Phebe 的模型分別位於 `public/zuiko/`、`public/reiun/` 和 `public/phebe/`，相關展示圖位於 `docs/`，不屬於原版 LangCore 素材。
 - 胸部物理改寫自 Peng Xiao 的 [Live2D Forge](https://github.com/pengx17/live2d-forge/blob/dbe5c02ea8b174c647b38ab6a19c6749e6760529/stage/k2d/engine.js#L657-L757)，沿用左右阻尼彈簧及局部衣物變形的做法。[原作者的 MIT 授權](public/live2d-forge-LICENSE.txt) 隨建置檔提供。

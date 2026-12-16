@@ -4,6 +4,7 @@ import {
   createDefaultParams,
   EXPRESSION_PRESETS,
   STUDIO_CHARACTERS,
+  isPhebe,
   type FaceTrackingConfig,
   type ParamId,
   type ParamValues,
@@ -17,10 +18,12 @@ import {
 } from './types/live2d';
 import { expressionId, sampleAction, type ExpressionPlayback } from './engine/expressions';
 import { BUST_DEFAULTS } from './engine/bustPhysics';
+import { PhebeMotion } from './engine/phebeMotion';
 import { Live2DPhysicsEngine } from './engine/physics';
 import { Live2DWebGLRenderer } from './engine/webglRenderer';
 import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
 import { getSpeechEngine, type MouthShape } from './engine/speech';
+import { PhebeView } from './components/PhebeView';
 import { TopToolbar } from './components/TopToolbar';
 import { TrackingDock } from './components/TrackingDock';
 import { InspectorPanel } from './components/InspectorPanel';
@@ -52,10 +55,18 @@ function getIsMobileViewport(): boolean {
   return window.innerWidth < 1024;
 }
 
+// Match the 1024 × 1536 stage fit in the vertex shader. Allow clearance for the toolbar.
+function phebePan(zoom: number, mobile: boolean) {
+  const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.5);
+  const top = mobile ? 68 : 78;
+  return Math.min(0, 1 - 2 * top / window.innerHeight - 0.972 * zoom * fit);
+}
+
 function framing(id: StudioCharacter['id'], mobile: boolean) {
   if (id === 'langcore') return { zoom: mobile ? 1.18 : 0.88, panX: 0, panY: mobile ? -0.02 : -0.06 };
   const fit = Math.min(1, window.innerWidth / window.innerHeight / 0.75);
   const zoom = Math.min(2.6, 1.62 / fit);
+  if (isPhebe(id)) return { zoom, panX: 0, panY: phebePan(zoom, mobile) };
   return { zoom, panX: 0, panY: 0.76 - 0.90 * zoom * fit };
 }
 
@@ -64,15 +75,24 @@ function zoomView(view: RenderOptions, requested: number, id: StudioCharacter['i
   const zoom = Math.max(0.55, Math.min(2.6, requested));
   if (id === 'langcore') return { ...view, zoom };
   const fit = Math.min(1, window.innerWidth / window.innerHeight / 0.75);
-  const offset = (z: number) => Math.min(0, 0.76 - 0.90 * z * fit);
+  const offset = (z: number) => isPhebe(id) ? phebePan(z, getIsMobileViewport()) : Math.min(0, 0.76 - 0.90 * z * fit);
   return { ...view, zoom, panY: view.panY + offset(zoom) - offset(view.zoom) };
 }
 
 export function App() {
   const { t } = useI18n();
   const [activeCharacterId, setActiveCharacterId] = useState<StudioCharacter['id']>(() =>
-    new URLSearchParams(window.location.search).get('character') === 'reiun' ? 'reiun' : 'zuiko'
+    STUDIO_CHARACTERS.find(c => c.id === new URLSearchParams(window.location.search).get('character'))?.id ?? 'zuiko'
   );
+  const previousCharacter = useRef<StudioCharacter['id'] | undefined>(undefined);
+  const selectCharacter = (id: StudioCharacter['id']) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('character', id);
+    window.history.replaceState(window.history.state, '', url);
+    setActiveCharacterId(id);
+  };
+  const viewSelector = isPhebe(activeCharacterId)
+    ? <PhebeView id={activeCharacterId} onChange={selectCharacter} /> : null;
   const [isMobile, setIsMobile] = useState<boolean>(getIsMobileViewport);
   const [mobileSheet, setMobileSheet] = useState<MobileSheetId>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -120,6 +140,7 @@ export function App() {
   });
 
   const [partStates, setPartStates] = useState<Record<string, { visible: boolean; opacity: number }>>({});
+  const phebeLayers = useRef<Partial<Record<StudioCharacter['id'], typeof partStates>>>({});
   const [uiParams, setUiParams] = useState<ParamValues>(() => createDefaultParams());
   const [renderFps, setRenderFps] = useState(60);
   const [cameraStarting, setCameraStarting] = useState(false);
@@ -134,6 +155,7 @@ export function App() {
   const overlayCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const rendererRef = useRef<Live2DWebGLRenderer | null>(null);
+  const phebeMotion = useRef(new PhebeMotion());
   const physicsRef = useRef<Live2DPhysicsEngine>(new Live2DPhysicsEngine());
   const trackerRef = useRef<WebcamFaceTracker>(new WebcamFaceTracker());
   const cameraStartRef = useRef<Promise<void> | null>(null);
@@ -175,6 +197,8 @@ export function App() {
     landmarks: Array<{ x: number; y: number; z: number }>;
   } | null>(null);
 
+  const phebeRef = useRef(isPhebe(activeCharacterId));
+  phebeRef.current = isPhebe(activeCharacterId);
   const isMobileRef = useRef(isMobile);
   isMobileRef.current = isMobile;
   const mobileSheetRef = useRef(mobileSheet);
@@ -242,41 +266,46 @@ export function App() {
 
   // Load or hot-swap active Live2D character rig
   useEffect(() => {
-    let cancelled = false;
-    playback.current = null;
-    targetExprRef.current = null;
-    manualParamsRef.current = createDefaultParams();
-    setActiveExpressionId('default');
-    setActiveVowelId('REST');
-    setManifest(null);
-    setRenderOptions(p => ({ ...p, ...framing(activeCharacterId, isMobileRef.current) }));
+    const controller = new AbortController();
+    const { signal } = controller;
+    const switchingView = isPhebe(previousCharacter.current) && isPhebe(activeCharacterId);
+    previousCharacter.current = activeCharacterId;
+    if (!switchingView) {
+      phebeLayers.current = {};
+      playback.current = null;
+      targetExprRef.current = null;
+      manualParamsRef.current = createDefaultParams();
+      setActiveExpressionId('default');
+      setActiveVowelId('REST');
+      setManifest(null);
+      setRenderOptions(p => ({ ...p, ...framing(activeCharacterId, isMobileRef.current) }));
+    }
     const activeChar = STUDIO_CHARACTERS.find((c) => c.id === activeCharacterId) ?? STUDIO_CHARACTERS[0];
 
     async function loadCharacter() {
       setLoading(true);
       setLoadError(null);
       try {
-        const res = await fetch(activeChar.rigUrl);
+        const res = await fetch(activeChar.rigUrl, { signal });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data: RigManifest = await res.json();
-        if (cancelled) return;
+        if (signal.aborted) return;
 
         const initialParts: Record<string, { visible: boolean; opacity: number }> = {};
         for (const p of data.parts) {
           initialParts[p.id] = { visible: p.visible, opacity: p.opacity };
         }
-        setPartStates(initialParts);
-        physicsRef.current.reset();
-
-        if (rendererRef.current) {
-          await rendererRef.current.loadRig(data);
-        }
-        if (!cancelled) {
+        if (!rendererRef.current) throw new Error('WebGL2 unavailable');
+        await rendererRef.current.loadRig(data, signal);
+        if (!signal.aborted) {
+          // Part IDs describe the same controls but refer to different drawings in each view.
+          setPartStates({ ...initialParts, ...phebeLayers.current[activeCharacterId] });
+          if (!switchingView) { physicsRef.current.reset(); phebeMotion.current.reset(); }
           setManifest(data);
           setLoading(false);
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!signal.aborted) {
           setLoadError(err instanceof Error ? err.message : String(err));
           setLoading(false);
         }
@@ -284,13 +313,16 @@ export function App() {
     }
     void loadCharacter();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [activeCharacterId]);
 
   useEffect(() => {
+    if (manifest?.profile && isPhebe(manifest.profile)) {
+      phebeLayers.current[manifest.profile] = partStates;
+    }
     rendererRef.current?.updatePartState(partStates);
-  }, [partStates]);
+  }, [partStates, manifest]);
 
   // Mouse pointer look-at on desktop (touch devices drive cursorTarget directly from canvas touch handlers)
   useEffect(() => {
@@ -546,7 +578,8 @@ export function App() {
 
       const action = playback.current && sampleAction(playback.current, now, working, speaking, physicsConfigRef.current.autoBlink);
       if (action) allowAutoBlink = action.allowBlink;
-      const finalParams = physicsRef.current.update(
+      const simulator = phebeRef.current ? phebeMotion.current : physicsRef.current;
+      const finalParams = simulator.update(
         elapsed,
         working,
         physicsConfigRef.current,
@@ -556,7 +589,7 @@ export function App() {
 
       // Smart mobile auto-framing: gently lifts character above open bottom sheet while keeping cat ears clear of top bar
       const sheetOpen = isMobileRef.current && mobileSheetRef.current !== null;
-      const targetPanYOffset = sheetOpen
+      const targetPanYOffset = sheetOpen && !phebeRef.current
         ? mobileSheetRef.current === 'expr' || mobileSheetRef.current === 'params'
           ? 0.1
           : 0.08
@@ -689,8 +722,8 @@ export function App() {
 
   useEffect(() => {
     const entries = manifest?.expressions;
-    if (activeCharacterId !== 'reiun' || !entries) return;
-    window.reiun = {
+    if (manifest?.profile !== activeCharacterId || !entries || (activeCharacterId !== 'reiun' && !activeCharacterId.startsWith('phebe'))) return;
+    const api: NonNullable<Window['reiun']> = {
       list: () => entries.map(entry => ({ ...entry })),
       play: value => {
         const id = expressionId(value);
@@ -701,7 +734,12 @@ export function App() {
         return playback.current ? String(playback.current.number).padStart(2, '0') : null;
       },
     };
-    return () => { delete window.reiun; };
+    if (activeCharacterId === 'reiun') {
+      window.reiun = api;
+      return () => { delete window.reiun; };
+    }
+    window.phebe = api;
+    return () => { delete window.phebe; };
   }, [activeCharacterId, manifest, handleSelectExpression]);
 
   const releaseAction = useCallback(() => {
@@ -738,6 +776,7 @@ export function App() {
     manualParamsRef.current = def;
     targetExprRef.current = null;
     physicsRef.current.reset();
+    phebeMotion.current.reset();
     setActiveExpressionId('default');
     setActiveVowelId('REST');
     setUiParams(def);
@@ -942,7 +981,7 @@ export function App() {
         <>
           <TopToolbar
             activeCharacterId={activeCharacterId}
-            onSelectCharacter={setActiveCharacterId}
+            onSelectCharacter={selectCharacter}
             trackingMode={trackingMode}
             onChangeMode={handleChangeMode}
             renderOptions={renderOptions}
@@ -954,6 +993,7 @@ export function App() {
           />
 
           <TrackingDock
+            viewSelector={viewSelector}
             expressions={manifest?.expressions}
             activeExpressionId={activeExpressionId}
             onSelectExpression={handleSelectExpression}
@@ -993,8 +1033,9 @@ export function App() {
       {/* Mobile & Compact Tablet Chrome (< 1024px) */}
       {isMobile && (
         <MobileStudioChrome
+          viewSelector={viewSelector}
           activeCharacterId={activeCharacterId}
-          onSelectCharacter={setActiveCharacterId}
+          onSelectCharacter={selectCharacter}
           activeSheet={mobileSheet}
           onChangeSheet={setMobileSheet}
           trackingMode={trackingMode}

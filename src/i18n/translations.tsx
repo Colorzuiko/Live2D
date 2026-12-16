@@ -116,6 +116,8 @@ export interface TranslationDict {
   autoBlink: string;
   ledGlow: string;
   hairStiffness: string;
+  bangsFlow: string;
+  strandFlow: string;
   hairDamping: string;
   eyeJelly: string;
   clothIntensity: string;
@@ -230,6 +232,8 @@ const ZH_CN: TranslationDict = {
   autoBreath: '自然呼吸',
   autoBlink: '自动眨眼',
   ledGlow: '霓虹脉动',
+  bangsFlow: '刘海摆幅',
+  strandFlow: '长发飘动',
   hairStiffness: '发丝弹性',
   hairDamping: '阻尼系数',
   eyeJelly: '果冻眼',
@@ -286,6 +290,8 @@ const ZH_CN: TranslationDict = {
     smug: '得意坏笑',
   },
   charNames: {
+    phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
+    phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
     zuiko: { name: 'Zuiko', studioTitle: 'Zuiko Studio' },
     langcore: { name: '语核酱', studioTitle: '语核酱 Studio' },
@@ -407,6 +413,8 @@ const ZH_TW: TranslationDict = {
   autoBreath: '自然呼吸',
   autoBlink: '自動眨眼',
   ledGlow: '霓虹脈動',
+  bangsFlow: '瀏海擺幅',
+  strandFlow: '長髮飄動',
   hairStiffness: '髮絲彈性',
   hairDamping: '阻尼係數',
   eyeJelly: '果凍眼',
@@ -463,6 +471,8 @@ const ZH_TW: TranslationDict = {
     smug: '得意壞笑',
   },
   charNames: {
+    phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
+    phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
     zuiko: { name: 'Zuiko', studioTitle: 'Zuiko Studio' },
     langcore: { name: '語核醬', studioTitle: '語核醬 Studio' },
@@ -584,6 +594,8 @@ const EN: TranslationDict = {
   autoBreath: 'Breathing',
   autoBlink: 'Auto Blink',
   ledGlow: 'Glow Pulse',
+  bangsFlow: 'Fringe sway',
+  strandFlow: 'Long hair sway',
   hairStiffness: 'Hair Spring',
   hairDamping: 'Damping',
   eyeJelly: 'Eye Jelly',
@@ -640,6 +652,8 @@ const EN: TranslationDict = {
     smug: 'Smug',
   },
   charNames: {
+    phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
+    phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
     zuiko: { name: 'Zuiko', studioTitle: 'Zuiko Studio' },
     langcore: { name: 'LangCore', studioTitle: 'LangCore Studio' },
@@ -761,6 +775,8 @@ const JA: TranslationDict = {
   autoBreath: '自動呼吸',
   autoBlink: '自動まばたき',
   ledGlow: '発光パルス',
+  bangsFlow: '前髪の揺れ',
+  strandFlow: '長い髪の揺れ',
   hairStiffness: '髪の硬さ',
   hairDamping: '減衰',
   eyeJelly: '瞳ぷるぷる',
@@ -817,6 +833,8 @@ const JA: TranslationDict = {
     smug: 'ドヤ顔',
   },
   charNames: {
+    phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
+    phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
     zuiko: { name: 'Zuiko', studioTitle: 'Zuiko Studio' },
     langcore: { name: '語核ちゃん', studioTitle: 'LangCore Studio' },
@@ -938,6 +956,8 @@ const KO: TranslationDict = {
   autoBreath: '자연 호흡',
   autoBlink: '자동 깜박임',
   ledGlow: '글로우 펄스',
+  bangsFlow: '앞머리 움직임',
+  strandFlow: '긴 머리 움직임',
   hairStiffness: '헤어 탄성',
   hairDamping: '감쇠 계수',
   eyeJelly: '눈동자 젤리',
@@ -994,6 +1014,8 @@ const KO: TranslationDict = {
     smug: '능글미소',
   },
   charNames: {
+    phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
+    phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
     zuiko: { name: 'Zuiko', studioTitle: 'Zuiko Studio' },
     langcore: { name: '랑코어', studioTitle: 'LangCore Studio' },

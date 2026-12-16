@@ -24,6 +24,7 @@ import { StudioSlider } from './StudioSlider';
 import { useI18n } from '../i18n/translations';
 
 interface TrackingDockProps {
+  viewSelector?: React.ReactNode;
   expressions?: ExpressionAction[];
   activeExpressionId: string;
   onSelectExpression: (id: string) => void;
@@ -42,6 +43,7 @@ interface TrackingDockProps {
 }
 
 export const TrackingDock: React.FC<TrackingDockProps> = ({
+  viewSelector,
   expressions,
   activeExpressionId,
   onSelectExpression,
@@ -66,6 +68,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = ({
         <div className="flex items-center gap-1.5">
           <Smile className="w-3.5 h-3.5 text-[var(--md-sys-color-primary)]" />
           <h2 className="text-[12.5px] font-semibold tracking-[-0.01em]">{t.expressions}</h2>
+          {viewSelector}
         </div>
 
         <ExpressionPicker actions={expressions} selected={activeExpressionId} onSelect={onSelectExpression} />

@@ -25,6 +25,7 @@ export function expressionId(value: string | number) {
 
 declare global {
   interface Window {
+    phebe?: NonNullable<Window['reiun']>;
     reiun?: {
       list(): ExpressionAction[];
       play(value: number | string): boolean;
