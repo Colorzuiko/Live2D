@@ -1,0 +1,3177 @@
+{
+  "profile": "rollei",
+  "modelName": "Rollei",
+  "version": "1.0.0",
+  "artwork": "gemini-nano-banana-3",
+  "canvasWidth": 1752,
+  "canvasHeight": 2336,
+  "headPivot": [
+    0.4994292237442922,
+    0.19263698630136986
+  ],
+  "neckPivot": [
+    0.4994292237442922,
+    0.2384417808219178
+  ],
+  "eyeRCenter": [
+    0.466324200913242,
+    0.1909246575342466
+  ],
+  "eyeLCenter": [
+    0.531392694063927,
+    0.1909246575342466
+  ],
+  "mouthCenter": [
+    0.4994292237442922,
+    0.22345890410958905
+  ],
+  "sourceHash": "15f34e383cc93ac14363c5d076a07218ae9f9c963e3d88b4b5667f65867b4dec",
+  "expressions": [
+    {
+      "id": "01",
+      "name": "Determined",
+      "nameZh": "堅定",
+      "pose": {
+        "incline": 13,
+        "lift": -3,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1.09,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Line"
+      }
+    },
+    {
+      "id": "02",
+      "name": "Disappointed",
+      "nameZh": "失望",
+      "pose": {
+        "incline": -16,
+        "lift": 4,
+        "gazeX": 0,
+        "gazeY": 0.5,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Soft",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "03",
+      "name": "Disdain",
+      "nameZh": "輕蔑",
+      "pose": {
+        "incline": 6,
+        "lift": 0,
+        "gazeX": 0.88,
+        "gazeY": 0.1,
+        "blush": 0,
+        "uneven": 7,
+        "lipWidth": 0.84,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Sly",
+        "mouth": "Line"
+      }
+    },
+    {
+      "id": "04",
+      "name": "Disgust",
+      "nameZh": "厭惡",
+      "pose": {
+        "incline": 10,
+        "lift": -2,
+        "gazeX": -0.65,
+        "gazeY": 0.2,
+        "blush": 0,
+        "uneven": 3,
+        "lipWidth": 0.8,
+        "lipTilt": 9,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Grit"
+      }
+    },
+    {
+      "id": "05",
+      "name": "Drunk",
+      "nameZh": "微醺",
+      "pose": {
+        "incline": -5,
+        "lift": 1,
+        "gazeX": 0.42,
+        "gazeY": 0.4,
+        "blush": 0.93,
+        "uneven": 3,
+        "lipWidth": 1.2,
+        "lipTilt": -12,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Half",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "06",
+      "name": "Envy",
+      "nameZh": "嫉妒",
+      "pose": {
+        "incline": 20,
+        "lift": -3,
+        "gazeX": -0.78,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 2,
+        "lipWidth": 1.22,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "07",
+      "name": "Excited",
+      "nameZh": "興奮",
+      "pose": {
+        "incline": -2,
+        "lift": 9,
+        "gazeX": 0,
+        "gazeY": -0.2,
+        "blush": 0.45,
+        "uneven": 0,
+        "lipWidth": 0.94,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": true,
+        "tone": null,
+        "eye": "Star",
+        "mouth": "Laugh"
+      }
+    },
+    {
+      "id": "08",
+      "name": "Expressionless",
+      "nameZh": "面無表情",
+      "pose": {
+        "incline": 0,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 0.79,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Line"
+      }
+    },
+    {
+      "id": "09",
+      "name": "Facepalm",
+      "nameZh": "扶額",
+      "pose": {
+        "incline": -10,
+        "lift": 4,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.2,
+        "uneven": 0,
+        "lipWidth": 0.78,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Closed",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "10",
+      "name": "Flustered",
+      "nameZh": "慌亂害羞",
+      "pose": {
+        "incline": -11,
+        "lift": 7,
+        "gazeX": 0.4,
+        "gazeY": 0,
+        "blush": 1,
+        "uneven": 0,
+        "lipWidth": 0.8,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 1,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Round",
+        "mouth": "Worry"
+      }
+    },
+    {
+      "id": "11",
+      "name": "Frustrated",
+      "nameZh": "挫怒",
+      "pose": {
+        "incline": 18,
+        "lift": -3,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.28,
+        "uneven": 3,
+        "lipWidth": 1.1,
+        "lipTilt": -6,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Grit"
+      }
+    },
+    {
+      "id": "12",
+      "name": "Furrowed Brow",
+      "nameZh": "皺眉",
+      "pose": {
+        "incline": 12,
+        "lift": -5,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1.05,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Line"
+      }
+    },
+    {
+      "id": "13",
+      "name": "Grimace",
+      "nameZh": "痛苦扭臉",
+      "pose": {
+        "incline": 18,
+        "lift": -4,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.11,
+        "uneven": 2,
+        "lipWidth": 1.04,
+        "lipTilt": 5,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Slit",
+        "mouth": "Grit"
+      }
+    },
+    {
+      "id": "14",
+      "name": "Guilt",
+      "nameZh": "內疚",
+      "pose": {
+        "incline": -14,
+        "lift": 2,
+        "gazeX": -0.52,
+        "gazeY": 0.94,
+        "blush": 0.36,
+        "uneven": 0,
+        "lipWidth": 0.78,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Half",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "15",
+      "name": "Exhausted",
+      "nameZh": "疲憊",
+      "pose": {
+        "incline": -4,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": 0.6,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Half",
+        "mouth": "Part"
+      }
+    },
+    {
+      "id": "16",
+      "name": "Kubrick Stare",
+      "nameZh": "庫柏力克凝視",
+      "pose": {
+        "incline": 17,
+        "lift": -5,
+        "gazeX": 0,
+        "gazeY": -1,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 0.78,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": "shadow",
+        "eye": "Angry",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "17",
+      "name": "Scared",
+      "nameZh": "害怕",
+      "pose": {
+        "incline": -14,
+        "lift": 8,
+        "gazeX": 0.24,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 2,
+        "lipWidth": 0.9,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 2,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Round",
+        "mouth": "Grit"
+      }
+    },
+    {
+      "id": "18",
+      "name": "Panicking",
+      "nameZh": "恐慌",
+      "pose": {
+        "incline": -8,
+        "lift": 10,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1.1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 2,
+        "tears": false,
+        "star": false,
+        "tone": "blue",
+        "eye": "Round",
+        "mouth": "Scream"
+      }
+    },
+    {
+      "id": "19",
+      "name": "Worried",
+      "nameZh": "擔憂",
+      "pose": {
+        "incline": -12,
+        "lift": 1,
+        "gazeX": -0.3,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 2,
+        "lipWidth": 1.06,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 1,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Soft",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "20",
+      "name": "Serious",
+      "nameZh": "嚴肅",
+      "pose": {
+        "incline": 7,
+        "lift": -1,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1.01,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Line"
+      }
+    },
+    {
+      "id": "21",
+      "name": "Sign",
+      "nameZh": "舉牌",
+      "pose": {
+        "incline": 0,
+        "lift": 2,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.06,
+        "uneven": 0,
+        "lipWidth": 0.84,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "22",
+      "name": "Sleepy",
+      "nameZh": "睏倦",
+      "pose": {
+        "incline": -3,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1.38,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Closed",
+        "mouth": "O"
+      }
+    },
+    {
+      "id": "23",
+      "name": "Sulking",
+      "nameZh": "賭氣",
+      "pose": {
+        "incline": 9,
+        "lift": 0,
+        "gazeX": 0.92,
+        "gazeY": 0,
+        "blush": 0.15,
+        "uneven": 0,
+        "lipWidth": 1.1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Pout"
+      }
+    },
+    {
+      "id": "24",
+      "name": "Surprised",
+      "nameZh": "驚訝",
+      "pose": {
+        "incline": 0,
+        "lift": 9,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Round",
+        "mouth": "O"
+      }
+    },
+    {
+      "id": "25",
+      "name": "Thinking",
+      "nameZh": "思考",
+      "pose": {
+        "incline": 4,
+        "lift": 2,
+        "gazeX": 0.8,
+        "gazeY": -0.98,
+        "blush": 0,
+        "uneven": 4,
+        "lipWidth": 0.76,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "26",
+      "name": "Pensive",
+      "nameZh": "沉思",
+      "pose": {
+        "incline": -6,
+        "lift": 2,
+        "gazeX": -0.4,
+        "gazeY": 0.86,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 0.89,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Soft",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "27",
+      "name": "V-Shaped Eyebrows",
+      "nameZh": "V 形怒眉",
+      "pose": {
+        "incline": 26,
+        "lift": -4,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1.19,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Line"
+      }
+    },
+    {
+      "id": "28",
+      "name": "Wince",
+      "nameZh": "畏縮皺臉",
+      "pose": {
+        "incline": 15,
+        "lift": -2,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.17,
+        "uneven": 4,
+        "lipWidth": 0.94,
+        "lipTilt": -5,
+        "wink": false,
+        "blink": false,
+        "sweat": 1,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Closed",
+        "mouth": "Grit"
+      }
+    },
+    {
+      "id": "29",
+      "name": "Crazy Smile",
+      "nameZh": "狂氣笑",
+      "pose": {
+        "incline": 0,
+        "lift": 10,
+        "gazeX": 0,
+        "gazeY": -0.1,
+        "blush": 0.15,
+        "uneven": 3,
+        "lipWidth": 1.28,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Round",
+        "mouth": "Laugh"
+      }
+    },
+    {
+      "id": "30",
+      "name": "Evil Smile",
+      "nameZh": "邪惡微笑",
+      "pose": {
+        "incline": 6,
+        "lift": 0,
+        "gazeX": -0.33,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 4,
+        "lipWidth": 1.09,
+        "lipTilt": -12,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": "shadow",
+        "eye": "Sly",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "31",
+      "name": "Finger Smile",
+      "nameZh": "手指撐笑",
+      "pose": {
+        "incline": -10,
+        "lift": 5,
+        "gazeX": 0.22,
+        "gazeY": 0,
+        "blush": 0.22,
+        "uneven": 0,
+        "lipWidth": 1.26,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Soft",
+        "mouth": "Grin"
+      }
+    },
+    {
+      "id": "32",
+      "name": "Forced Smile",
+      "nameZh": "強顏歡笑",
+      "pose": {
+        "incline": -17,
+        "lift": 2,
+        "gazeX": -0.2,
+        "gazeY": 0,
+        "blush": 0.1,
+        "uneven": 2,
+        "lipWidth": 1.24,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "33",
+      "name": "Grin",
+      "nameZh": "露齒大笑",
+      "pose": {
+        "incline": -2,
+        "lift": 4,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.37,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Joy",
+        "mouth": "Grin"
+      }
+    },
+    {
+      "id": "34",
+      "name": "Evil Grin",
+      "nameZh": "邪惡咧嘴笑",
+      "pose": {
+        "incline": 18,
+        "lift": 2,
+        "gazeX": 0.21,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 3,
+        "lipWidth": 1.09,
+        "lipTilt": -7,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Grin"
+      }
+    },
+    {
+      "id": "35",
+      "name": "Light Smile",
+      "nameZh": "淡笑",
+      "pose": {
+        "incline": 0,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "36",
+      "name": "Sad Smile",
+      "nameZh": "悲傷微笑",
+      "pose": {
+        "incline": -13,
+        "lift": 3,
+        "gazeX": 0,
+        "gazeY": 0.38,
+        "blush": 0.22,
+        "uneven": 0,
+        "lipWidth": 0.71,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Wet",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "37",
+      "name": "Seductive Smile",
+      "nameZh": "誘惑微笑",
+      "pose": {
+        "incline": -3,
+        "lift": 0,
+        "gazeX": 0.3,
+        "gazeY": 0,
+        "blush": 0.45,
+        "uneven": 0,
+        "lipWidth": 1.04,
+        "lipTilt": -6,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Half",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "38",
+      "name": "Stifled Laugh",
+      "nameZh": "忍笑",
+      "pose": {
+        "incline": -4,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.83,
+        "uneven": 0,
+        "lipWidth": 0.78,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Joy",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "39",
+      "name": "Doyagao",
+      "nameZh": "得意臉",
+      "pose": {
+        "incline": 3,
+        "lift": 3,
+        "gazeX": 0,
+        "gazeY": -0.16,
+        "blush": 0.15,
+        "uneven": 0,
+        "lipWidth": 1.24,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Sly",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "40",
+      "name": "Smirk",
+      "nameZh": "歪嘴笑",
+      "pose": {
+        "incline": 3,
+        "lift": 2,
+        "gazeX": 0.81,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 7,
+        "lipWidth": 1.18,
+        "lipTilt": -15,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Sly",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "41",
+      "name": "Smug",
+      "nameZh": "自滿",
+      "pose": {
+        "incline": 0,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": -0.44,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 0.87,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Half",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "42",
+      "name": "Meme Grin",
+      "nameZh": "迷因咧嘴笑",
+      "pose": {
+        "incline": -4,
+        "lift": 7,
+        "gazeX": 0.44,
+        "gazeY": 0,
+        "blush": 0.2,
+        "uneven": 5,
+        "lipWidth": 1.22,
+        "lipTilt": 7,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Sly",
+        "mouth": "Grin"
+      }
+    },
+    {
+      "id": "43",
+      "name": "Caret-Eye Smile",
+      "nameZh": "上尖括號眼微笑",
+      "pose": {
+        "incline": 0,
+        "lift": 5,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.58,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "caret",
+        "mouth": "Cat"
+      }
+    },
+    {
+      "id": "44",
+      "name": "Color Drain",
+      "nameZh": "失色",
+      "pose": {
+        "incline": -2,
+        "lift": 7,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1.21,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": "pale",
+        "eye": "Blank",
+        "mouth": "Part"
+      }
+    },
+    {
+      "id": "45",
+      "name": "Horrified",
+      "nameZh": "驚恐",
+      "pose": {
+        "incline": -16,
+        "lift": 10,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 2,
+        "lipWidth": 1.2,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": "blue",
+        "eye": "Round",
+        "mouth": "Worry"
+      }
+    },
+    {
+      "id": "46",
+      "name": "Screaming",
+      "nameZh": "尖叫",
+      "pose": {
+        "incline": 16,
+        "lift": -1,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Round",
+        "mouth": "Scream"
+      }
+    },
+    {
+      "id": "47",
+      "name": "Sobbing",
+      "nameZh": "啜泣",
+      "pose": {
+        "incline": -20,
+        "lift": 1,
+        "gazeX": 0,
+        "gazeY": 0.5,
+        "blush": 0.78,
+        "uneven": 0,
+        "lipWidth": 1.2,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": true,
+        "star": false,
+        "tone": null,
+        "eye": "Wet",
+        "mouth": "Frown"
+      }
+    },
+    {
+      "id": "48",
+      "name": "Happy",
+      "nameZh": "開懷大笑",
+      "pose": {
+        "incline": 0,
+        "lift": 4,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.61,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Joy",
+        "mouth": "Laugh"
+      }
+    },
+    {
+      "id": "49",
+      "name": "Traumatized",
+      "nameZh": "受創呆滯",
+      "pose": {
+        "incline": -5,
+        "lift": 6,
+        "gazeX": 0.1,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 2,
+        "tears": false,
+        "star": false,
+        "tone": "blue",
+        "eye": "Blank",
+        "mouth": "Grit"
+      }
+    },
+    {
+      "id": "50",
+      "name": "Turn Pale",
+      "nameZh": "嚇得發白",
+      "pose": {
+        "incline": -9,
+        "lift": 6,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 0.81,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 1,
+        "tears": false,
+        "star": false,
+        "tone": "pale",
+        "eye": "Blank",
+        "mouth": "Line"
+      }
+    },
+    {
+      "id": "51",
+      "name": "Wavy Mouth",
+      "nameZh": "波浪嘴",
+      "pose": {
+        "incline": -13,
+        "lift": 5,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.25,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 1,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Wave"
+      }
+    },
+    {
+      "id": "52",
+      "name": "Cat Mouth",
+      "nameZh": "貓嘴",
+      "pose": {
+        "incline": 0,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.52,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Half",
+        "mouth": "Cat"
+      }
+    },
+    {
+      "id": "53",
+      "name": "Wink",
+      "nameZh": "單眼眨眼",
+      "pose": {
+        "incline": 0,
+        "lift": 2,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.38,
+        "uneven": 2,
+        "lipWidth": 0.97,
+        "lipTilt": 0,
+        "wink": true,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "54",
+      "name": "Bashful",
+      "nameZh": "安靜害羞／靦腆",
+      "pose": {
+        "incline": -9,
+        "lift": 3,
+        "gazeX": 0.82,
+        "gazeY": 0.45,
+        "blush": 0.93,
+        "uneven": 0,
+        "lipWidth": 0.76,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Soft",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "55",
+      "name": "Embarrassed Pout",
+      "nameZh": "臉紅嘴硬／害羞不悅",
+      "pose": {
+        "incline": 11,
+        "lift": -1,
+        "gazeX": 0.36,
+        "gazeY": 0,
+        "blush": 1,
+        "uneven": 0,
+        "lipWidth": 1,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Angry",
+        "mouth": "Pout"
+      }
+    },
+    {
+      "id": "56",
+      "name": "Quizzical",
+      "nameZh": "疑問／困惑",
+      "pose": {
+        "incline": 2,
+        "lift": 3,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 8,
+        "lipWidth": 0.72,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": true,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "O"
+      }
+    },
+    {
+      "id": "57",
+      "name": "Deadpan Rectangle Eyes",
+      "nameZh": "方塊眼淡定吐槽笑",
+      "pose": {
+        "incline": 0,
+        "lift": 0,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 0.73,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "bar",
+        "mouth": "Smile"
+      }
+    },
+    {
+      "id": "58",
+      "name": "Comic Squeezed-Eye Surprise",
+      "nameZh": "漫畫式擠眼驚呼",
+      "pose": {
+        "incline": -5,
+        "lift": 9,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0,
+        "uneven": 0,
+        "lipWidth": 0.97,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "squeeze",
+        "mouth": "O"
+      }
+    },
+    {
+      "id": "59",
+      "name": "Spiral-Eye Dizziness",
+      "nameZh": "螺旋眼暈眩",
+      "pose": {
+        "incline": -9,
+        "lift": 5,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.41,
+        "uneven": 5,
+        "lipWidth": 1.12,
+        "lipTilt": 0,
+        "wink": false,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "spiral",
+        "mouth": "Square"
+      }
+    },
+    {
+      "id": "60",
+      "name": "Tongue-Out Wink",
+      "nameZh": "吐舌眨眼",
+      "pose": {
+        "incline": 0,
+        "lift": 4,
+        "gazeX": 0,
+        "gazeY": 0,
+        "blush": 0.51,
+        "uneven": 3,
+        "lipWidth": 1.12,
+        "lipTilt": -5,
+        "wink": true,
+        "blink": false,
+        "sweat": 0,
+        "tears": false,
+        "star": false,
+        "tone": null,
+        "eye": "Open",
+        "mouth": "Tongue"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "Flyaway_R",
+      "name": "Flyaway R",
+      "nameZh": "右飛髮",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        0.5,
+        0.11844660194174757
+      ],
+      "bounds": {
+        "x": 535,
+        "y": 509,
+        "w": 241,
+        "h": 515
+      },
+      "meshCols": 15,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Flyaway_R.png",
+      "hair": {
+        "kind": "fine",
+        "amplitude": 70
+      }
+    },
+    {
+      "id": "Wisp_R",
+      "name": "Wisp R",
+      "nameZh": "右細髮",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        0.5,
+        0.07296137339055794
+      ],
+      "bounds": {
+        "x": 515,
+        "y": 690,
+        "w": 183,
+        "h": 466
+      },
+      "meshCols": 11,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Wisp_R.png",
+      "hair": {
+        "kind": "wisp",
+        "amplitude": 52
+      }
+    },
+    {
+      "id": "Ribbon_R",
+      "name": "Ribbon R",
+      "nameZh": "右外層長髮",
+      "group": "hair",
+      "zIndex": 2,
+      "pivot": [
+        0.5,
+        0.1337448559670782
+      ],
+      "bounds": {
+        "x": 542,
+        "y": 679,
+        "w": 150,
+        "h": 486
+      },
+      "meshCols": 9,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Ribbon_R.png",
+      "hair": {
+        "kind": "ribbon",
+        "amplitude": 41
+      }
+    },
+    {
+      "id": "Flyaway_L",
+      "name": "Flyaway L",
+      "nameZh": "左飛髮",
+      "group": "hair",
+      "zIndex": 3,
+      "pivot": [
+        0.5,
+        0.11844660194174757
+      ],
+      "bounds": {
+        "x": 970,
+        "y": 509,
+        "w": 246,
+        "h": 515
+      },
+      "meshCols": 15,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Flyaway_L.png",
+      "hair": {
+        "kind": "fine",
+        "amplitude": 65
+      }
+    },
+    {
+      "id": "Wisp_L",
+      "name": "Wisp L",
+      "nameZh": "左細髮",
+      "group": "hair",
+      "zIndex": 4,
+      "pivot": [
+        0.5,
+        0.07296137339055794
+      ],
+      "bounds": {
+        "x": 1054,
+        "y": 690,
+        "w": 174,
+        "h": 466
+      },
+      "meshCols": 11,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Wisp_L.png",
+      "hair": {
+        "kind": "wisp",
+        "amplitude": 57
+      }
+    },
+    {
+      "id": "Ribbon_L",
+      "name": "Ribbon L",
+      "nameZh": "左外層長髮",
+      "group": "hair",
+      "zIndex": 5,
+      "pivot": [
+        0.5,
+        0.1337448559670782
+      ],
+      "bounds": {
+        "x": 1057,
+        "y": 679,
+        "w": 150,
+        "h": 486
+      },
+      "meshCols": 9,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Ribbon_L.png",
+      "hair": {
+        "kind": "ribbon",
+        "amplitude": 45
+      }
+    },
+    {
+      "id": "Back_C",
+      "name": "Back C",
+      "nameZh": "中央後髮",
+      "group": "hair",
+      "zIndex": 6,
+      "pivot": [
+        0.5,
+        0.09017341040462427
+      ],
+      "bounds": {
+        "x": 586,
+        "y": 294,
+        "w": 578,
+        "h": 865
+      },
+      "meshCols": 34,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Back_C.png",
+      "hair": {
+        "kind": "back",
+        "amplitude": 26
+      }
+    },
+    {
+      "id": "Sleeve_R",
+      "name": "Sleeve R",
+      "nameZh": "右衣袖與手",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 591,
+        "y": 620,
+        "w": 185,
+        "h": 775
+      },
+      "meshCols": 11,
+      "meshRows": 44,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Sleeve_R.png"
+    },
+    {
+      "id": "Sleeve_L",
+      "name": "Sleeve L",
+      "nameZh": "左衣袖與手",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 973,
+        "y": 620,
+        "w": 185,
+        "h": 775
+      },
+      "meshCols": 11,
+      "meshRows": 44,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Sleeve_L.png"
+    },
+    {
+      "id": "Vestment",
+      "name": "Vestment",
+      "nameZh": "長袍與靴子",
+      "group": "body",
+      "zIndex": 9,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 539,
+        "y": 548,
+        "w": 676,
+        "h": 1718
+      },
+      "meshCols": 40,
+      "meshRows": 96,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Vestment.png"
+    },
+    {
+      "id": "Mantle",
+      "name": "Mantle",
+      "nameZh": "披肩",
+      "group": "body",
+      "zIndex": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 668,
+        "y": 595,
+        "w": 417,
+        "h": 229
+      },
+      "meshCols": 25,
+      "meshRows": 13,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mantle.png"
+    },
+    {
+      "id": "Face",
+      "name": "Face",
+      "nameZh": "臉部底圖",
+      "group": "head",
+      "zIndex": 11,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 759,
+        "y": 302,
+        "w": 232,
+        "h": 267
+      },
+      "meshCols": 14,
+      "meshRows": 15,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Face.png"
+    },
+    {
+      "id": "FX_R_blush",
+      "name": "FX R blush",
+      "nameZh": "右紅暈",
+      "group": "face",
+      "zIndex": 12,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 779,
+        "y": 458,
+        "w": 65,
+        "h": 35
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_blush.png"
+    },
+    {
+      "id": "FX_L_blush",
+      "name": "FX L blush",
+      "nameZh": "左紅暈",
+      "group": "face",
+      "zIndex": 13,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 905,
+        "y": 458,
+        "w": 65,
+        "h": 35
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_blush.png"
+    },
+    {
+      "id": "Brow_R",
+      "name": "Brow R",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 791,
+        "y": 412,
+        "w": 60,
+        "h": 10
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Brow_R.png"
+    },
+    {
+      "id": "Eye_R_Open",
+      "name": "Eye R Open",
+      "nameZh": "右睜眼",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 427,
+        "w": 62,
+        "h": 38
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Open.png"
+    },
+    {
+      "id": "Eye_R_Star",
+      "name": "Eye R Star",
+      "nameZh": "右星光眼",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 426,
+        "w": 62,
+        "h": 41
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Star.png"
+    },
+    {
+      "id": "Eye_R_Round",
+      "name": "Eye R Round",
+      "nameZh": "右驚訝眼",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 424,
+        "w": 62,
+        "h": 42
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Round.png"
+    },
+    {
+      "id": "Eye_R_Blank",
+      "name": "Eye R Blank",
+      "nameZh": "右失神眼",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 426,
+        "w": 62,
+        "h": 40
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Blank.png"
+    },
+    {
+      "id": "Eye_R_Soft",
+      "name": "Eye R Soft",
+      "nameZh": "右柔和眼",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 432,
+        "w": 62,
+        "h": 32
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Soft.png"
+    },
+    {
+      "id": "Eye_R_Half",
+      "name": "Eye R Half",
+      "nameZh": "右半閉眼",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 439,
+        "w": 62,
+        "h": 24
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Half.png"
+    },
+    {
+      "id": "Eye_R_Slit",
+      "name": "Eye R Slit",
+      "nameZh": "右瞇眼",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 445,
+        "w": 62,
+        "h": 17
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Slit.png"
+    },
+    {
+      "id": "Eye_R_Closed",
+      "name": "Eye R Closed",
+      "nameZh": "右閉眼",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 449,
+        "w": 62,
+        "h": 12
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Closed.png"
+    },
+    {
+      "id": "Eye_R_Angry",
+      "name": "Eye R Angry",
+      "nameZh": "右怒眼",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 432,
+        "w": 62,
+        "h": 32
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Angry.png"
+    },
+    {
+      "id": "Eye_R_Wet",
+      "name": "Eye R Wet",
+      "nameZh": "右淚眼",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 427,
+        "w": 62,
+        "h": 40
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Wet.png"
+    },
+    {
+      "id": "Eye_R_Sly",
+      "name": "Eye R Sly",
+      "nameZh": "右斜睨",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 438,
+        "w": 62,
+        "h": 24
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Sly.png"
+    },
+    {
+      "id": "Eye_R_Joy",
+      "name": "Eye R Joy",
+      "nameZh": "右笑眼",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 786,
+        "y": 442,
+        "w": 62,
+        "h": 17
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_R_Joy.png"
+    },
+    {
+      "id": "Brow_L",
+      "name": "Brow L",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 895,
+        "y": 412,
+        "w": 60,
+        "h": 10
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Brow_L.png"
+    },
+    {
+      "id": "Eye_L_Open",
+      "name": "Eye L Open",
+      "nameZh": "左睜眼",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 427,
+        "w": 62,
+        "h": 38
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Open.png"
+    },
+    {
+      "id": "Eye_L_Star",
+      "name": "Eye L Star",
+      "nameZh": "左星光眼",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 426,
+        "w": 62,
+        "h": 41
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Star.png"
+    },
+    {
+      "id": "Eye_L_Round",
+      "name": "Eye L Round",
+      "nameZh": "左驚訝眼",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 424,
+        "w": 62,
+        "h": 42
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Round.png"
+    },
+    {
+      "id": "Eye_L_Blank",
+      "name": "Eye L Blank",
+      "nameZh": "左失神眼",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 426,
+        "w": 62,
+        "h": 40
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Blank.png"
+    },
+    {
+      "id": "Eye_L_Soft",
+      "name": "Eye L Soft",
+      "nameZh": "左柔和眼",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 432,
+        "w": 62,
+        "h": 32
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Soft.png"
+    },
+    {
+      "id": "Eye_L_Half",
+      "name": "Eye L Half",
+      "nameZh": "左半閉眼",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 439,
+        "w": 62,
+        "h": 24
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Half.png"
+    },
+    {
+      "id": "Eye_L_Slit",
+      "name": "Eye L Slit",
+      "nameZh": "左瞇眼",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 445,
+        "w": 62,
+        "h": 17
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Slit.png"
+    },
+    {
+      "id": "Eye_L_Closed",
+      "name": "Eye L Closed",
+      "nameZh": "左閉眼",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 449,
+        "w": 62,
+        "h": 12
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Closed.png"
+    },
+    {
+      "id": "Eye_L_Angry",
+      "name": "Eye L Angry",
+      "nameZh": "左怒眼",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 432,
+        "w": 62,
+        "h": 32
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Angry.png"
+    },
+    {
+      "id": "Eye_L_Wet",
+      "name": "Eye L Wet",
+      "nameZh": "左淚眼",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 427,
+        "w": 62,
+        "h": 40
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Wet.png"
+    },
+    {
+      "id": "Eye_L_Sly",
+      "name": "Eye L Sly",
+      "nameZh": "左斜睨",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 438,
+        "w": 62,
+        "h": 24
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Sly.png"
+    },
+    {
+      "id": "Eye_L_Joy",
+      "name": "Eye L Joy",
+      "nameZh": "左笑眼",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 900,
+        "y": 442,
+        "w": 62,
+        "h": 17
+      },
+      "meshCols": 20,
+      "meshRows": 12,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Eye_L_Joy.png"
+    },
+    {
+      "id": "Mouth_Line",
+      "name": "Mouth Line",
+      "nameZh": "嘴型 · 平嘴",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 859,
+        "y": 521,
+        "w": 32,
+        "h": 2
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Line.png"
+    },
+    {
+      "id": "Mouth_Smile",
+      "name": "Mouth Smile",
+      "nameZh": "嘴型 · 微笑",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 856,
+        "y": 520,
+        "w": 38,
+        "h": 5
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Smile.png"
+    },
+    {
+      "id": "Mouth_Frown",
+      "name": "Mouth Frown",
+      "nameZh": "嘴型 · 難過",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 860,
+        "y": 519,
+        "w": 31,
+        "h": 6
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Frown.png"
+    },
+    {
+      "id": "Mouth_Wave",
+      "name": "Mouth Wave",
+      "nameZh": "嘴型 · 波浪嘴",
+      "group": "face",
+      "zIndex": 43,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 857,
+        "y": 519,
+        "w": 36,
+        "h": 6
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Wave.png"
+    },
+    {
+      "id": "Mouth_Part",
+      "name": "Mouth Part",
+      "nameZh": "嘴型 · 微張",
+      "group": "face",
+      "zIndex": 44,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 864,
+        "y": 519,
+        "w": 22,
+        "h": 7
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Part.png"
+    },
+    {
+      "id": "Mouth_Speak",
+      "name": "Mouth Speak",
+      "nameZh": "嘴型 · 說話",
+      "group": "face",
+      "zIndex": 45,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 858,
+        "y": 514,
+        "w": 34,
+        "h": 16
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Speak.png"
+    },
+    {
+      "id": "Mouth_Laugh",
+      "name": "Mouth Laugh",
+      "nameZh": "嘴型 · 大笑",
+      "group": "face",
+      "zIndex": 46,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 853,
+        "y": 507,
+        "w": 45,
+        "h": 30
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Laugh.png"
+    },
+    {
+      "id": "Mouth_O",
+      "name": "Mouth O",
+      "nameZh": "嘴型 · 圓嘴",
+      "group": "face",
+      "zIndex": 47,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 867,
+        "y": 512,
+        "w": 17,
+        "h": 20
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_O.png"
+    },
+    {
+      "id": "Mouth_Grit",
+      "name": "Mouth Grit",
+      "nameZh": "嘴型 · 咬牙",
+      "group": "face",
+      "zIndex": 48,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 854,
+        "y": 517,
+        "w": 43,
+        "h": 11
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Grit.png"
+    },
+    {
+      "id": "Mouth_Grin",
+      "name": "Mouth Grin",
+      "nameZh": "嘴型 · 露齒笑",
+      "group": "face",
+      "zIndex": 49,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 851,
+        "y": 514,
+        "w": 48,
+        "h": 16
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Grin.png"
+    },
+    {
+      "id": "Mouth_Worry",
+      "name": "Mouth Worry",
+      "nameZh": "嘴型 · 擔憂",
+      "group": "face",
+      "zIndex": 50,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 860,
+        "y": 516,
+        "w": 31,
+        "h": 13
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Worry.png"
+    },
+    {
+      "id": "Mouth_Scream",
+      "name": "Mouth Scream",
+      "nameZh": "嘴型 · 尖叫",
+      "group": "face",
+      "zIndex": 51,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 858,
+        "y": 506,
+        "w": 35,
+        "h": 33
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Scream.png"
+    },
+    {
+      "id": "Mouth_Cat",
+      "name": "Mouth Cat",
+      "nameZh": "嘴型 · 貓嘴",
+      "group": "face",
+      "zIndex": 52,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 861,
+        "y": 518,
+        "w": 29,
+        "h": 8
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Cat.png"
+    },
+    {
+      "id": "Mouth_Tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "嘴型 · 吐舌",
+      "group": "face",
+      "zIndex": 53,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 857,
+        "y": 514,
+        "w": 36,
+        "h": 16
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Tongue.png"
+    },
+    {
+      "id": "Mouth_Square",
+      "name": "Mouth Square",
+      "nameZh": "嘴型 · 方嘴",
+      "group": "face",
+      "zIndex": 54,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 859,
+        "y": 511,
+        "w": 32,
+        "h": 23
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Square.png"
+    },
+    {
+      "id": "Mouth_Pout",
+      "name": "Mouth Pout",
+      "nameZh": "嘴型 · 噘嘴",
+      "group": "face",
+      "zIndex": 55,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 866,
+        "y": 518,
+        "w": 19,
+        "h": 8
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mouth_Pout.png"
+    },
+    {
+      "id": "FX_R_pool",
+      "name": "FX R pool",
+      "nameZh": "右淚光",
+      "group": "face",
+      "zIndex": 56,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 794,
+        "y": 458,
+        "w": 21,
+        "h": 8
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_pool.png"
+    },
+    {
+      "id": "FX_L_pool",
+      "name": "FX L pool",
+      "nameZh": "左淚光",
+      "group": "face",
+      "zIndex": 57,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 933,
+        "y": 458,
+        "w": 21,
+        "h": 8
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_pool.png"
+    },
+    {
+      "id": "FX_R_stream",
+      "name": "FX R stream",
+      "nameZh": "右淚痕",
+      "group": "face",
+      "zIndex": 58,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 800,
+        "y": 459,
+        "w": 9,
+        "h": 42
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_stream.png"
+    },
+    {
+      "id": "FX_L_stream",
+      "name": "FX L stream",
+      "nameZh": "左淚痕",
+      "group": "face",
+      "zIndex": 59,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 939,
+        "y": 459,
+        "w": 9,
+        "h": 42
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_stream.png"
+    },
+    {
+      "id": "FX_R_sweat",
+      "name": "FX R sweat",
+      "nameZh": "右汗滴",
+      "group": "face",
+      "zIndex": 60,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 782,
+        "y": 460,
+        "w": 12,
+        "h": 23
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_sweat.png"
+    },
+    {
+      "id": "FX_L_sweat",
+      "name": "FX L sweat",
+      "nameZh": "左汗滴",
+      "group": "face",
+      "zIndex": 61,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 954,
+        "y": 460,
+        "w": 12,
+        "h": 23
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_sweat.png"
+    },
+    {
+      "id": "FX_R_star",
+      "name": "FX R star",
+      "nameZh": "右星光",
+      "group": "face",
+      "zIndex": 62,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 817,
+        "y": 436,
+        "w": 13,
+        "h": 16
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_star.png"
+    },
+    {
+      "id": "FX_L_star",
+      "name": "FX L star",
+      "nameZh": "左星光",
+      "group": "face",
+      "zIndex": 63,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 919,
+        "y": 436,
+        "w": 13,
+        "h": 16
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_star.png"
+    },
+    {
+      "id": "Temple_R",
+      "name": "Temple R",
+      "nameZh": "右側髮",
+      "group": "hair",
+      "zIndex": 64,
+      "pivot": [
+        0.5,
+        0.10136986301369863
+      ],
+      "bounds": {
+        "x": 741,
+        "y": 329,
+        "w": 96,
+        "h": 365
+      },
+      "meshCols": 6,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Temple_R.png",
+      "hair": {
+        "kind": "lock",
+        "amplitude": 10
+      }
+    },
+    {
+      "id": "Temple_L",
+      "name": "Temple L",
+      "nameZh": "左側髮",
+      "group": "hair",
+      "zIndex": 65,
+      "pivot": [
+        0.5,
+        0.10136986301369863
+      ],
+      "bounds": {
+        "x": 913,
+        "y": 329,
+        "w": 94,
+        "h": 365
+      },
+      "meshCols": 6,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Temple_L.png",
+      "hair": {
+        "kind": "lock",
+        "amplitude": 11
+      }
+    },
+    {
+      "id": "Fringe_R",
+      "name": "Fringe R",
+      "nameZh": "右瀏海",
+      "group": "hair",
+      "zIndex": 66,
+      "pivot": [
+        0.5,
+        0.3087248322147651
+      ],
+      "bounds": {
+        "x": 765,
+        "y": 304,
+        "w": 109,
+        "h": 149
+      },
+      "meshCols": 7,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Fringe_R.png",
+      "hair": {
+        "kind": "fringe",
+        "amplitude": 4
+      }
+    },
+    {
+      "id": "Fringe_L",
+      "name": "Fringe L",
+      "nameZh": "左瀏海",
+      "group": "hair",
+      "zIndex": 67,
+      "pivot": [
+        0.5,
+        0.3108108108108108
+      ],
+      "bounds": {
+        "x": 876,
+        "y": 304,
+        "w": 102,
+        "h": 148
+      },
+      "meshCols": 6,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Fringe_L.png",
+      "hair": {
+        "kind": "fringe",
+        "amplitude": 4
+      }
+    },
+    {
+      "id": "Fringe_C",
+      "name": "Fringe C",
+      "nameZh": "中央瀏海",
+      "group": "hair",
+      "zIndex": 68,
+      "pivot": [
+        0.5,
+        0.384180790960452
+      ],
+      "bounds": {
+        "x": 842,
+        "y": 282,
+        "w": 57,
+        "h": 177
+      },
+      "meshCols": 4,
+      "meshRows": 36,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Fringe_C.png",
+      "hair": {
+        "kind": "fringe",
+        "amplitude": 3
+      }
+    },
+    {
+      "id": "Mitre",
+      "name": "Mitre",
+      "nameZh": "主教帽",
+      "group": "accessory",
+      "zIndex": 69,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 692,
+        "y": 8,
+        "w": 363,
+        "h": 371
+      },
+      "meshCols": 22,
+      "meshRows": 21,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/Mitre.png"
+    },
+    {
+      "id": "FX_R_caret",
+      "name": "FX R caret",
+      "nameZh": "右尖角笑眼",
+      "group": "face",
+      "zIndex": 70,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 793,
+        "y": 434,
+        "w": 47,
+        "h": 26
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_caret.png"
+    },
+    {
+      "id": "FX_L_caret",
+      "name": "FX L caret",
+      "nameZh": "左尖角笑眼",
+      "group": "face",
+      "zIndex": 71,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 907,
+        "y": 434,
+        "w": 47,
+        "h": 26
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_caret.png"
+    },
+    {
+      "id": "FX_R_spiral",
+      "name": "FX R spiral",
+      "nameZh": "右螺旋眼",
+      "group": "face",
+      "zIndex": 72,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 793,
+        "y": 426,
+        "w": 48,
+        "h": 42
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_spiral.png"
+    },
+    {
+      "id": "FX_L_spiral",
+      "name": "FX L spiral",
+      "nameZh": "左螺旋眼",
+      "group": "face",
+      "zIndex": 73,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 907,
+        "y": 426,
+        "w": 48,
+        "h": 42
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_spiral.png"
+    },
+    {
+      "id": "FX_R_squeeze",
+      "name": "FX R squeeze",
+      "nameZh": "右擠眼",
+      "group": "face",
+      "zIndex": 74,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 797,
+        "y": 432,
+        "w": 40,
+        "h": 30
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_squeeze.png"
+    },
+    {
+      "id": "FX_L_squeeze",
+      "name": "FX L squeeze",
+      "nameZh": "左擠眼",
+      "group": "face",
+      "zIndex": 75,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 911,
+        "y": 432,
+        "w": 40,
+        "h": 30
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_squeeze.png"
+    },
+    {
+      "id": "FX_R_bar",
+      "name": "FX R bar",
+      "nameZh": "右方塊眼",
+      "group": "face",
+      "zIndex": 76,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 792,
+        "y": 442,
+        "w": 51,
+        "h": 11
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_R_bar.png"
+    },
+    {
+      "id": "FX_L_bar",
+      "name": "FX L bar",
+      "nameZh": "左方塊眼",
+      "group": "face",
+      "zIndex": 77,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bounds": {
+        "x": 906,
+        "y": 442,
+        "w": 51,
+        "h": 11
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "visible": true,
+      "opacity": 1,
+      "src": "./rollei/front/FX_L_bar.png"
+    }
+  ]
+}
