@@ -91,6 +91,14 @@ interface Garment {
 
 // Model-space coordinates in each source rig. Positive X is viewer-right.
 const garments: Partial<Record<StudioCharacter['id'], Garment>> = {
+  rollei: {
+    centerX: 875, centerY: 823, spacing: 85, radiusX: 127, radiusY: 139,
+    layers: { Vestment: 1, Mantle: .45 },
+  },
+  rollei45: {
+    centerX: 822, centerY: 809, spacing: 72, radiusX: 115, radiusY: 133,
+    layers: { Vestment: 1, Mantle_Front: .45 },
+  },
   reiun: {
     centerX: 887, centerY: 657, spacing: 78, radiusX: 130, radiusY: 142,
     layers: { body_inner: 1, bow: 0.32 },

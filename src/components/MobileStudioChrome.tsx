@@ -30,6 +30,8 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import {
+  isPortrait,
+  portraitFamily,
   PARAM_DEFINITIONS,
   VOWEL_PRESETS,
   type FaceTrackingConfig,
@@ -203,13 +205,14 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
 
   const zuiko = manifest?.profile === 'zuiko';
   const reiun = manifest?.profile === 'reiun';
-  const phebe = manifest?.profile?.startsWith('phebe');
+  const portrait = isPortrait(manifest?.profile);
+  const noAccessories = portraitFamily(manifest?.profile) === 'phebe';
   React.useEffect(() => {
-    if (phebe && partFilter === 'accessory') setPartFilter('all');
-  }, [phebe, partFilter]);
+    if (noAccessories && partFilter === 'accessory') setPartFilter('all');
+  }, [noAccessories, partFilter]);
   React.useEffect(() => {
-    if (phebe && !['eyes','brows','mouth','body'].includes(paramGroup)) setParamGroup('eyes');
-  }, [phebe, paramGroup]);
+    if (portrait && !['eyes','brows','mouth','body'].includes(paramGroup)) setParamGroup('eyes');
+  }, [portrait, paramGroup]);
   const sortedParts: Live2DPartMeta[] = manifest
     ? [...manifest.parts]
         .sort((a, b) => b.zIndex - a.zIndex)
@@ -220,7 +223,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
         })
     : [];
 
-  const activeParams = PARAM_DEFINITIONS.filter((d) => d.group === paramGroup && (!phebe || !d.id.startsWith('ParamArm')) && ((zuiko || reiun) ? !d.id.startsWith('ParamCatEar') : true) && (zuiko || d.id !== 'ParamBinocularSwing'));
+  const activeParams = PARAM_DEFINITIONS.filter((d) => d.group === paramGroup && (!portrait || !d.id.startsWith('ParamArm')) && ((zuiko || reiun) ? !d.id.startsWith('ParamCatEar') : true) && (zuiko || d.id !== 'ParamBinocularSwing'));
 
   const showPiP = telemetry.active;
   const pipExpanded = activeSheet === 'tracking';
@@ -776,13 +779,13 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
             )}
 
             {/* TAB: Speech (TTS 朗读 + 口型同步) */}
-            {activeSheet === 'speech' && <SpeechPanel characterName={zuiko || reiun || phebe ? manifest?.modelName : undefined} />}
+            {activeSheet === 'speech' && <SpeechPanel characterName={zuiko || reiun || portrait ? manifest?.modelName : undefined} />}
 
             {/* TAB: Parameters (Categorized horizontal pills for fast thumb navigation) */}
             {activeSheet === 'params' && (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar">
-                  {PARAM_GROUPS.filter(g => !phebe || ['eyes','brows','mouth','body'].includes(g.id)).map((g) => {
+                  {PARAM_GROUPS.filter(g => !portrait || ['eyes','brows','mouth','body'].includes(g.id)).map((g) => {
                     const active = paramGroup === g.id;
                     return (
                       <button
@@ -832,7 +835,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-1 overflow-x-auto pb-1">
                   {PART_FILTERS.map((f) => {
-                    if (phebe && f.id === 'accessory') return null;
+                    if (noAccessories && f.id === 'accessory') return null;
                     const active = partFilter === f.id;
                     return (
                       <button
@@ -960,7 +963,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                       { key: 'bustEnabled', title: t.bustEnabled },
                       { key: 'breathEnabled', title: t.autoBreath },
                       { key: 'autoBlink', title: t.autoBlink },
-                      ...(zuiko || reiun || phebe ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
+                      ...(zuiko || reiun || portrait ? [] : [{ key: 'ledPulse' as const, title: t.ledGlow }]),
                     ] as const
                   ).map((item) => {
                     const on = physicsConfig[item.key];
@@ -1002,7 +1005,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                 <div className="flex flex-col gap-0.5">
                   <>
               <BustControls config={physicsConfig} onChange={onChangePhysics} />
-                  {!phebe && <StudioSlider
+                  {!portrait && <StudioSlider
                     label={t.eyeJelly}
                     value={physicsConfig.eyeJellyIntensity}
                     min={0}
@@ -1020,8 +1023,8 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                     defaultValue={1.15}
                     onChange={(v) => onChangePhysics({ clothIntensity: v })}
                   />
-                  {phebe && <StudioSlider label={t.bangsFlow} value={physicsConfig.bangsFlow ?? 1} min={0} max={1.5} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ bangsFlow: v })} />}
-                  {phebe && <StudioSlider label={t.strandFlow} value={physicsConfig.strandFlow ?? 1} min={0} max={1.5} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ strandFlow: v })} />}
+                  {portrait && <StudioSlider label={t.bangsFlow} value={physicsConfig.bangsFlow ?? 1} min={0} max={1.5} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ bangsFlow: v })} />}
+                  {portrait && <StudioSlider label={t.strandFlow} value={physicsConfig.strandFlow ?? 1} min={0} max={1.5} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ strandFlow: v })} />}
                   <StudioSlider
                     label={t.hairStiffness}
                     value={physicsConfig.hairStiffness}
@@ -1040,7 +1043,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                     defaultValue={0.72}
                     onChange={(v) => onChangePhysics({ hairDamping: v })}
                   />
-                  {!reiun && !phebe && <StudioSlider
+                  {!reiun && !portrait && <StudioSlider
                     label={zuiko ? t.paramLabels.ParamBinocularSwing : t.earBounce}
                     value={physicsConfig.earBounce}
                     min={0}
@@ -1050,9 +1053,9 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = ({
                     onChange={(v) => onChangePhysics({ earBounce: v })}
                   />}
                   </>
-                  {phebe && <StudioSlider label={t.paramLabels.ParamBreath} value={physicsConfig.breathAmp} min={0} max={1.4} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ breathAmp: v })} />}
-                  {phebe && <StudioSlider label={t.breathSpeed} value={physicsConfig.breathSpeed} min={0.4} max={2} step={0.05} defaultValue={1} onChange={v=>onChangePhysics({breathSpeed:v})} />}
-                  {phebe && <StudioSlider label={t.blinkInterval} value={physicsConfig.blinkInterval} min={1.5} max={7} step={0.1} defaultValue={3.4} unit="s" onChange={v => onChangePhysics({ blinkInterval: v })} />}
+                  {portrait && <StudioSlider label={t.paramLabels.ParamBreath} value={physicsConfig.breathAmp} min={0} max={1.4} step={0.05} defaultValue={1} unit="×" onChange={v => onChangePhysics({ breathAmp: v })} />}
+                  {portrait && <StudioSlider label={t.breathSpeed} value={physicsConfig.breathSpeed} min={0.4} max={2} step={0.05} defaultValue={1} onChange={v=>onChangePhysics({breathSpeed:v})} />}
+                  {portrait && <StudioSlider label={t.blinkInterval} value={physicsConfig.blinkInterval} min={1.5} max={7} step={0.1} defaultValue={3.4} unit="s" onChange={v => onChangePhysics({ blinkInterval: v })} />}
                 </div>
               </div>
             )}

@@ -4,7 +4,8 @@ import {
   createDefaultParams,
   EXPRESSION_PRESETS,
   STUDIO_CHARACTERS,
-  isPhebe,
+  isPortrait,
+  portraitFamily,
   type FaceTrackingConfig,
   type ParamId,
   type ParamValues,
@@ -18,12 +19,12 @@ import {
 } from './types/live2d';
 import { expressionId, sampleAction, type ExpressionPlayback } from './engine/expressions';
 import { BUST_DEFAULTS } from './engine/bustPhysics';
-import { PhebeMotion } from './engine/phebeMotion';
+import { PhebeMotion as PortraitMotion } from './engine/phebeMotion';
 import { Live2DPhysicsEngine } from './engine/physics';
 import { Live2DWebGLRenderer } from './engine/webglRenderer';
 import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
 import { getSpeechEngine, type MouthShape } from './engine/speech';
-import { PhebeView } from './components/PhebeView';
+import { PortraitView } from './components/PortraitView';
 import { TopToolbar } from './components/TopToolbar';
 import { TrackingDock } from './components/TrackingDock';
 import { InspectorPanel } from './components/InspectorPanel';
@@ -55,18 +56,19 @@ function getIsMobileViewport(): boolean {
   return window.innerWidth < 1024;
 }
 
-// Match the 1024 × 1536 stage fit in the vertex shader. Allow clearance for the toolbar.
-function phebePan(zoom: number, mobile: boolean) {
-  const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.5);
+// Keep the tallest headwear below the toolbar for each canvas aspect ratio.
+function portraitPan(id: StudioCharacter['id'], zoom: number, mobile: boolean) {
+  const rollei = portraitFamily(id) === 'rollei';
+  const fit = Math.min(1, window.innerWidth / window.innerHeight * (rollei ? 4 / 3 : 1.5));
   const top = mobile ? 68 : 78;
-  return Math.min(0, 1 - 2 * top / window.innerHeight - 0.972 * zoom * fit);
+  return Math.min(0, 1 - 2 * top / window.innerHeight - (rollei ? 1.006 : 0.972) * zoom * fit);
 }
 
 function framing(id: StudioCharacter['id'], mobile: boolean) {
   if (id === 'langcore') return { zoom: mobile ? 1.18 : 0.88, panX: 0, panY: mobile ? -0.02 : -0.06 };
   const fit = Math.min(1, window.innerWidth / window.innerHeight / 0.75);
   const zoom = Math.min(2.6, 1.62 / fit);
-  if (isPhebe(id)) return { zoom, panX: 0, panY: phebePan(zoom, mobile) };
+  if (isPortrait(id)) return { zoom, panX: 0, panY: portraitPan(id, zoom, mobile) };
   return { zoom, panX: 0, panY: 0.76 - 0.90 * zoom * fit };
 }
 
@@ -75,7 +77,7 @@ function zoomView(view: RenderOptions, requested: number, id: StudioCharacter['i
   const zoom = Math.max(0.55, Math.min(2.6, requested));
   if (id === 'langcore') return { ...view, zoom };
   const fit = Math.min(1, window.innerWidth / window.innerHeight / 0.75);
-  const offset = (z: number) => isPhebe(id) ? phebePan(z, getIsMobileViewport()) : Math.min(0, 0.76 - 0.90 * z * fit);
+  const offset = (z: number) => isPortrait(id) ? portraitPan(id, z, getIsMobileViewport()) : Math.min(0, 0.76 - 0.90 * z * fit);
   return { ...view, zoom, panY: view.panY + offset(zoom) - offset(view.zoom) };
 }
 
@@ -91,8 +93,8 @@ export function App() {
     window.history.replaceState(window.history.state, '', url);
     setActiveCharacterId(id);
   };
-  const viewSelector = isPhebe(activeCharacterId)
-    ? <PhebeView id={activeCharacterId} onChange={selectCharacter} /> : null;
+  const viewSelector = isPortrait(activeCharacterId)
+    ? <PortraitView id={activeCharacterId} onChange={selectCharacter} /> : null;
   const [isMobile, setIsMobile] = useState<boolean>(getIsMobileViewport);
   const [mobileSheet, setMobileSheet] = useState<MobileSheetId>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -140,7 +142,7 @@ export function App() {
   });
 
   const [partStates, setPartStates] = useState<Record<string, { visible: boolean; opacity: number }>>({});
-  const phebeLayers = useRef<Partial<Record<StudioCharacter['id'], typeof partStates>>>({});
+  const portraitLayers = useRef<Partial<Record<StudioCharacter['id'], typeof partStates>>>({});
   const [uiParams, setUiParams] = useState<ParamValues>(() => createDefaultParams());
   const [renderFps, setRenderFps] = useState(60);
   const [cameraStarting, setCameraStarting] = useState(false);
@@ -155,7 +157,7 @@ export function App() {
   const overlayCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const rendererRef = useRef<Live2DWebGLRenderer | null>(null);
-  const phebeMotion = useRef(new PhebeMotion());
+  const portraitMotion = useRef(new PortraitMotion());
   const physicsRef = useRef<Live2DPhysicsEngine>(new Live2DPhysicsEngine());
   const trackerRef = useRef<WebcamFaceTracker>(new WebcamFaceTracker());
   const cameraStartRef = useRef<Promise<void> | null>(null);
@@ -197,8 +199,8 @@ export function App() {
     landmarks: Array<{ x: number; y: number; z: number }>;
   } | null>(null);
 
-  const phebeRef = useRef(isPhebe(activeCharacterId));
-  phebeRef.current = isPhebe(activeCharacterId);
+  const portraitRef = useRef(isPortrait(activeCharacterId));
+  portraitRef.current = isPortrait(activeCharacterId);
   const isMobileRef = useRef(isMobile);
   isMobileRef.current = isMobile;
   const mobileSheetRef = useRef(mobileSheet);
@@ -268,10 +270,11 @@ export function App() {
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    const switchingView = isPhebe(previousCharacter.current) && isPhebe(activeCharacterId);
+    const family = portraitFamily(activeCharacterId);
+    const switchingView = !!family && family === portraitFamily(previousCharacter.current);
     previousCharacter.current = activeCharacterId;
     if (!switchingView) {
-      phebeLayers.current = {};
+      portraitLayers.current = {};
       playback.current = null;
       targetExprRef.current = null;
       manualParamsRef.current = createDefaultParams();
@@ -299,8 +302,8 @@ export function App() {
         await rendererRef.current.loadRig(data, signal);
         if (!signal.aborted) {
           // Part IDs describe the same controls but refer to different drawings in each view.
-          setPartStates({ ...initialParts, ...phebeLayers.current[activeCharacterId] });
-          if (!switchingView) { physicsRef.current.reset(); phebeMotion.current.reset(); }
+          setPartStates({ ...initialParts, ...portraitLayers.current[activeCharacterId] });
+          if (!switchingView) { physicsRef.current.reset(); portraitMotion.current.reset(); }
           setManifest(data);
           setLoading(false);
         }
@@ -318,8 +321,8 @@ export function App() {
   }, [activeCharacterId]);
 
   useEffect(() => {
-    if (manifest?.profile && isPhebe(manifest.profile)) {
-      phebeLayers.current[manifest.profile] = partStates;
+    if (manifest?.profile && isPortrait(manifest.profile)) {
+      portraitLayers.current[manifest.profile] = partStates;
     }
     rendererRef.current?.updatePartState(partStates);
   }, [partStates, manifest]);
@@ -578,7 +581,7 @@ export function App() {
 
       const action = playback.current && sampleAction(playback.current, now, working, speaking, physicsConfigRef.current.autoBlink);
       if (action) allowAutoBlink = action.allowBlink;
-      const simulator = phebeRef.current ? phebeMotion.current : physicsRef.current;
+      const simulator = portraitRef.current ? portraitMotion.current : physicsRef.current;
       const finalParams = simulator.update(
         elapsed,
         working,
@@ -589,7 +592,7 @@ export function App() {
 
       // Smart mobile auto-framing: gently lifts character above open bottom sheet while keeping cat ears clear of top bar
       const sheetOpen = isMobileRef.current && mobileSheetRef.current !== null;
-      const targetPanYOffset = sheetOpen && !phebeRef.current
+      const targetPanYOffset = sheetOpen && !portraitRef.current
         ? mobileSheetRef.current === 'expr' || mobileSheetRef.current === 'params'
           ? 0.1
           : 0.08
@@ -712,7 +715,12 @@ export function App() {
     const preset = EXPRESSION_PRESETS.find(e => e.id === id);
     const entry = manifest?.expressions?.find(e => e.id === id);
     if (!preset && !entry) return false;
-    playback.current = entry ? { number: Number(id), start: performance.now(), previous: playback.current?.number } : null;
+    playback.current = entry ? {
+      number: Number(id), start: performance.now(), previous: playback.current?.number,
+      blink: entry.pose?.blink,
+      // Rollei's 21 is a smile, not the other catalogs' sigh.
+      sigh: id === '21' && portraitFamily(manifest?.profile) !== 'rollei',
+    } : null;
     setActiveExpressionId(id);
     setActiveVowelId(null);
     targetExprRef.current = preset ? { ...preset.params } : null;
@@ -722,9 +730,10 @@ export function App() {
 
   useEffect(() => {
     const entries = manifest?.expressions;
-    if (manifest?.profile !== activeCharacterId || !entries || (activeCharacterId !== 'reiun' && !activeCharacterId.startsWith('phebe'))) return;
+    const apiKey = activeCharacterId === 'reiun' ? 'reiun' : portraitFamily(activeCharacterId);
+    if (!apiKey || manifest?.profile !== activeCharacterId || !entries) return;
     const api: NonNullable<Window['reiun']> = {
-      list: () => entries.map(entry => ({ ...entry })),
+      list: () => structuredClone(entries),
       play: value => {
         const id = expressionId(value);
         return id !== null && handleSelectExpression(id);
@@ -734,12 +743,8 @@ export function App() {
         return playback.current ? String(playback.current.number).padStart(2, '0') : null;
       },
     };
-    if (activeCharacterId === 'reiun') {
-      window.reiun = api;
-      return () => { delete window.reiun; };
-    }
-    window.phebe = api;
-    return () => { delete window.phebe; };
+    window[apiKey] = api;
+    return () => { delete window[apiKey]; };
   }, [activeCharacterId, manifest, handleSelectExpression]);
 
   const releaseAction = useCallback(() => {
@@ -776,7 +781,7 @@ export function App() {
     manualParamsRef.current = def;
     targetExprRef.current = null;
     physicsRef.current.reset();
-    phebeMotion.current.reset();
+    portraitMotion.current.reset();
     setActiveExpressionId('default');
     setActiveVowelId('REST');
     setUiParams(def);
@@ -825,6 +830,7 @@ export function App() {
     if (!manifest) return;
     const payload = {
       ...manifest,
+      parts: manifest.parts.map(part => ({ ...part, ...partStates[part.id] })),
       currentParams: liveParamsRef.current,
       expression: playback.current?.number,
       physicsConfig,
@@ -837,7 +843,7 @@ export function App() {
     a.click();
     URL.revokeObjectURL(url);
     showToast(t.toastExported);
-  }, [activeCharacterId, manifest, physicsConfig, showToast, t.toastExported]);
+  }, [activeCharacterId, manifest, partStates, physicsConfig, showToast, t.toastExported]);
 
   useEffect(() => {
     const stage = stageRef.current;

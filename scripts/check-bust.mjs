@@ -54,12 +54,14 @@ state.ParamBreath = 1;
 physics.update(1 / 60, state, { ...on, breathEnabled: true });
 assert.ok(state.ParamBustRY < 0 && state.ParamBustLY < 0);
 
-for (const [folder, expected] of [
+for (const [folder, expected, file = 'rig'] of [
   ['reiun', ['body_inner', 'bow']],
   ['zuiko', ['body_inner', 'strap_L', 'strap_R']],
   ['model', ['body_inner', 'jacket_torso']],
+  ['rollei', ['Vestment', 'Mantle'], 'front'],
+  ['rollei', ['Vestment', 'Mantle_Front'], 'left'],
 ]) {
-  const rig = JSON.parse(readFileSync(new URL('../public/' + folder + '/rig.json', import.meta.url)));
+  const rig = JSON.parse(readFileSync(new URL('../public/' + folder + '/' + file + '.json', import.meta.url)));
   const active = [];
   for (const { id, bounds: b, meshRows: rows, meshCols: cols } of rig.parts) {
     const base = new Float32Array((rows + 1) * (cols + 1) * 2);

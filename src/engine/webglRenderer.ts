@@ -1,3 +1,5 @@
+import { rolleiPose } from './rollei';
+import { portraitFamily } from '../types/live2d';
 import { phebePose } from './phebe';
 import type { PerformanceFrame } from './expressions';
 import { applyBustMotion, bustWeights } from './bustPhysics';
@@ -71,6 +73,7 @@ uniform float u_opacity;
 uniform float u_alphaCutoff;
 uniform float u_ledGlow;
 uniform float u_cheekBlush;
+uniform int u_tone;
 uniform float u_sparkleBoost;
 uniform int u_mode; // 0 = normal, 1 = wireframe, 2 = stencil-mask, 3 = cast-shadow
 
@@ -139,6 +142,18 @@ void main() {
     float grey = dot(c.rgb, vec3(0.299, 0.587, 0.114));
     c.rgb = mix(c.rgb, vec3(grey) * vec3(0.88, 0.86, 0.92), -u_cheekBlush);
   }
+  // The sign identifies the angled skin plate. Avoid shading the exposed ear.
+  int tone = abs(u_tone);
+  if (tone == 1 || tone == 2) {
+    float band = smoothstep(.2,.54,v_uv.y) * (1.0 - smoothstep(.55,.84,v_uv.y));
+    if (u_tone < 0) band *= 1.0 - smoothstep(.65,.84,v_uv.x);
+    c.rgb = mix(c.rgb, tone == 1 ? vec3(.16,.13,.19) : vec3(.29,.46,.73), .62 * band);
+  } else if (tone == 3 || tone == 5) {
+    float grey = dot(c.rgb, vec3(.299,.587,.114));
+    c.rgb = mix(c.rgb, grey * (tone == 3 ? vec3(.885,.965,1.03) : vec3(1.0)), .89);
+  } else if (tone == 4) {
+    c.rgb *= .39;
+  }
   float finalA = c.a * u_opacity * v_eyeAlpha;
   outColor = vec4(c.rgb * finalA, finalA);
 }
@@ -173,12 +188,17 @@ function createProgram(gl: WebGL2RenderingContext): WebGLProgram {
   return prog;
 }
 
-function loadImage(url: string): Promise<HTMLImageElement> {
+function loadImage(url: string, signal?: AbortSignal, retry = true): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => resolve(img);
-    img.onerror = (e) => reject(new Error(`Failed to load ${url}: ${String(e)}`));
+    img.onerror = () => {
+      // A cold view swap can request dozens of textures from a small local server.
+      if (!retry || signal?.aborted) return reject(new Error(`Failed to load ${url}`));
+      setTimeout(() => resolve(loadImage(url, signal, false)), 180);
+    };
     img.src = url;
   });
 }
@@ -222,6 +242,7 @@ export class Live2DWebGLRenderer {
   private uOpacity: WebGLUniformLocation | null = null;
   private uAlphaCutoff: WebGLUniformLocation | null = null;
   private uLedGlow: WebGLUniformLocation | null = null;
+  private uTone: WebGLUniformLocation | null = null;
   private uCheekBlush: WebGLUniformLocation | null = null;
   private uSparkleBoost: WebGLUniformLocation | null = null;
   private uMode: WebGLUniformLocation | null = null;
@@ -251,6 +272,7 @@ export class Live2DWebGLRenderer {
     this.uOpacity = gl.getUniformLocation(this.program, 'u_opacity');
     this.uAlphaCutoff = gl.getUniformLocation(this.program, 'u_alphaCutoff');
     this.uLedGlow = gl.getUniformLocation(this.program, 'u_ledGlow');
+    this.uTone = gl.getUniformLocation(this.program, 'u_tone');
     this.uCheekBlush = gl.getUniformLocation(this.program, 'u_cheekBlush');
     this.uSparkleBoost = gl.getUniformLocation(this.program, 'u_sparkleBoost');
     this.uMode = gl.getUniformLocation(this.program, 'u_mode');
@@ -260,7 +282,7 @@ export class Live2DWebGLRenderer {
     const gl = this.gl;
     const revision = ++this.loadRevision;
     const sorted = [...manifest.parts].sort((a, b) => a.zIndex - b.zIndex);
-    const images = await Promise.all(sorted.map((p) => loadImage(p.src)));
+    const images = await Promise.all(sorted.map((p) => loadImage(p.src, signal)));
     if (signal?.aborted || this.disposed || revision !== this.loadRevision) return;
     // Cleanly release GPU resources from any previous character before hot-swapping
     for (const old of this.parts) {
@@ -1053,7 +1075,8 @@ export class Live2DWebGLRenderer {
     sparkleBoost: number,
     mode: 0 | 1 | 2 | 3,
     offsetX = 0,
-    offsetY = 0
+    offsetY = 0,
+    tone = 0
   ): void {
     const gl = this.gl;
 
@@ -1084,6 +1107,7 @@ export class Live2DWebGLRenderer {
     gl.uniform1f(this.uAlphaCutoff, 0.32);
     gl.uniform1f(this.uLedGlow, ledGlow);
     gl.uniform1f(this.uCheekBlush, cheekBlush);
+    gl.uniform1i(this.uTone, tone);
     gl.uniform1f(this.uSparkleBoost, sparkleBoost);
     gl.uniform1i(this.uMode, mode);
 
@@ -1124,7 +1148,9 @@ export class Live2DWebGLRenderer {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const timeSec = performance.now() / 1000;
-    const phebe = manifest.profile?.startsWith('phebe')
+    const family = portraitFamily(manifest.profile);
+    const rollei = family === 'rollei' ? rolleiPose(manifest, params, timeSec, action) : undefined;
+    const phebe = family === 'phebe'
       ? phebePose(manifest.profile === 'phebe45',params,timeSec,action) : undefined;
     if (manifest.profile !== 'reiun') action = undefined;
     this.openLeft = params.ParamEyeLOpen;
@@ -1138,13 +1164,14 @@ export class Live2DWebGLRenderer {
       ? zuikoPose(params, manifest, action) : undefined;
     const states = new Map<
       string,
-      { opacity: number; ledGlow: number; cheekBlush: number; sparkleBoost: number }
+      { opacity: number; ledGlow: number; cheekBlush: number; sparkleBoost: number; tone?: number }
     >();
     for (const part of this.parts) {
       const { id, atlasGrid } = part.meta;
-      const st = phebe ? phebe(id,part.basePositions,part.deformedPositions)
+      const st = rollei ? rollei(part.meta, part.basePositions, part.deformedPositions)
+        : phebe ? phebe(id,part.basePositions,part.deformedPositions)
         : this.deformPart(part, params, manifest, timeSec, pose);
-      if (phebe) st.opacity *= part.meta.opacity;
+      if (family) st.opacity *= part.meta.opacity;
       if (part.bustWeights) applyBustMotion(part.deformedPositions, part.bustWeights, params);
       const weight = action?.previous ? 1 : action?.strength ?? 0;
       if (atlasGrid) {
@@ -1181,11 +1208,11 @@ export class Live2DWebGLRenderer {
           gl.colorMask(true, true, true, true);
           gl.stencilFunc(gl.EQUAL, 1, 0xff);
           gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
-          this.drawPartMesh(part, st.opacity, st.ledGlow, st.cheekBlush, st.sparkleBoost, 0);
+          this.drawPartMesh(part, st.opacity, st.ledGlow, st.cheekBlush, st.sparkleBoost, 0, 0, 0, st.tone);
           gl.disable(gl.STENCIL_TEST);
         }
       } else {
-        this.drawPartMesh(part, st.opacity, st.ledGlow, st.cheekBlush, st.sparkleBoost, 0);
+        this.drawPartMesh(part, st.opacity, st.ledGlow, st.cheekBlush, st.sparkleBoost, 0, 0, 0, st.tone);
       }
 
       // Anime Pass 1: Dynamic Forehead Cast Shadow from Bangs (clipped strictly inside face_base!)

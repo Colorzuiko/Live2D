@@ -2,7 +2,7 @@
 
 **[直接在瀏覽器體驗 Zuiko](https://colorzuiko.github.io/Live2D/)**　使用支援 WebGL2 的瀏覽器。移動游標或在畫面上拖曳即可互動，點選「展示」可觀看自動演出。只有使用面捕或音捕時才需要攝影機或麥克風權限。
 
-Zuiko 是以 47 個透明圖層組成的互動角色。工作台在瀏覽器以 WebGL2 變形、合成圖層，支援游標跟隨、鏡頭面捕、語音嘴型及手動調整。左上角可切換 Zuiko、Phebe、Reiun 和原版 LangCore 角色。
+Zuiko 是以 47 個透明圖層組成的互動角色。工作台在瀏覽器以 WebGL2 變形、合成圖層，支援游標跟隨、鏡頭面捕、語音嘴型及手動調整。左上角可切換 Zuiko、Phebe、Rollei、Reiun 和語核醬（LangCore）。
 
 ![Zuiko 工作台桌面預覽](docs/zuiko-desktop.png)
 
@@ -16,6 +16,20 @@ npm run dev -- --host 127.0.0.1
 ```
 
 執行 `npm run build` 可產生 `dist/`，再用 `npm run preview -- --host 127.0.0.1` 預覽。macOS 使用者完成建置後，也可在已安裝 Python 3 的環境下雙擊 `Zuiko Studio.command` 開啟本機工作台。
+
+## Rollei 雙角度立繪
+
+[開啟正面](https://colorzuiko.github.io/Live2D/?character=rollei) · [開啟左 45°](https://colorzuiko.github.io/Live2D/?character=rollei45) · [查看前後披肩圖層](docs/rollei-layers.png)
+
+在左上角選 **Rollei**，開啟「表情」後選「正面」或「左 45°」。也可以在本機工作台網址加上 `?character=rollei` 或 `?character=rollei45`。在手機上，「表情」位於底部工具列。
+
+![Rollei 左前 45° 的披肩與雙袖圖層](docs/rollei-layers.png)
+
+- **表情**　兩個角度共用 01–60，可搜尋編號或中英文名稱。切換角度時保留表情、搜尋、連播、縮放和手動參數。53 和 60 播放時閉合角色左眼。09、21、31 只呈現臉部表情。使用 `window.rollei.list()`、`window.rollei.play(35)`、`window.rollei.active` 和 `window.rollei.reset()` 也能操作。
+- **圖層**　[正面](public/rollei/front.json) 有 78 層，[左 45°](public/rollei/left.json) 有 80 層。每個角度各有 10 個 PSD 備用眼球零件留在原始素材包。左 45° 的「圖層 → 身體」可分開調整肩前披肩和肩後披肩。切換角度時分別記錄顯示與透明度，「匯出」將目前角度的設定寫進 JSON。
+- **物理**　每個角度有 12 個活動髮層，可分別調整「瀏海擺幅」和「長髮飄動」。Rollei 與 Phebe 共用[待機與物理控制](src/engine/phebeMotion.ts)。[Rollei 動作綁定](src/engine/rollei.ts) 使用各角度的五官、衣服與髮根座標。
+
+一般建置直接使用 `public/rollei/`。修改原始拆件後，從專案根目錄執行 `node scripts/pack-rollei.mjs ../Rollei/Live2D` 重新匯入，再執行 `npm run build`。使用 Node.js 22.17 以上執行 `node --experimental-strip-types scripts/check-rollei.mjs` 可驗證兩套圖層、表情、嘴型、髮束和網格。
 
 ## Phebe 2.3 雙角度立繪
 
@@ -63,7 +77,7 @@ window.reiun.reset()     // 恢復預設
 
 ## 胸部晃動
 
-在桌面右側或手機底部選「物理」，開啟「物理引擎」及「胸部晃動」。切到「展示」或上下移動游標，觀察動作停下後的回彈。Phebe、Reiun、Zuiko 和 LangCore 共用控制項，角色切換時清除前一個角色的慣性。桌面雙擊滑桿可恢復預設值。
+在桌面右側或手機底部選「物理」，開啟「物理引擎」及「胸部晃動」。切到「展示」或上下移動游標，觀察動作停下後的回彈。五個角色共用控制項，角色切換時清除前一個角色的慣性。桌面雙擊滑桿可恢復預設值。
 
 | 控制項 | 預設 | 效果 |
 | --- | --- | --- |
@@ -73,7 +87,7 @@ window.reiun.reset()     // 恢復預設
 
 [物理模組](src/engine/bustPhysics.ts) 根據轉身、抬頭、傾斜與自然呼吸更新左右兩組二維阻尼彈簧。載入時依各角色的原圖座標為上衣和配件計算網格權重。更換原圖尺寸或衣服位置後，請重新校準 `garments`。關閉功能或暫停超過 120 毫秒會清除慣性。匯出的 `rig.json` 中，`physicsConfig` 記錄設定，`currentParams` 的 `ParamBustRX`、`ParamBustRY`、`ParamBustLX` 和 `ParamBustLY` 記錄當前位移。
 
-使用 Node.js 22.17 以上執行 `node --experimental-strip-types scripts/check-bust.mjs` 可驗證影格率、關閉、復位、回彈衰減及三個角色的網格範圍。
+使用 Node.js 22.17 以上執行 `node --experimental-strip-types scripts/check-bust.mjs` 可驗證影格率、關閉、復位、回彈衰減，以及語核醬、Zuiko、Reiun 和 Rollei 雙角度的衣物網格。
 
 ## 模型與原始碼
 
@@ -84,5 +98,5 @@ window.reiun.reset()     // 恢復預設
 本專案以 [Misakago/langcore-live2d-studio 的 48d1f52 版本](https://github.com/Misakago/langcore-live2d-studio/tree/48d1f52443e6e34fe2fb3dc77a8881f757ec4b5d) 為基礎，加入 Zuiko 的模型、動作綁定及角色切換。原版說明收錄於 [README.upstream.md](README.upstream.md)。
 
 - 工作台程式碼沿用 [AGPL-3.0](LICENSE)。[LICENSE-MIT](LICENSE-MIT) 保留本儲存庫建立時的 MIT 文件，不取代上游授權。
-- 原版角色、展示素材及第三方資源的條款見 [ASSETS_LICENSE.md](ASSETS_LICENSE.md)。Zuiko、Reiun 和 Phebe 的模型分別位於 `public/zuiko/`、`public/reiun/` 和 `public/phebe/`，相關展示圖位於 `docs/`，不屬於原版 LangCore 素材。
+- 原版角色、展示素材及第三方資源的條款見 [ASSETS_LICENSE.md](ASSETS_LICENSE.md)。Zuiko、Reiun、Phebe 和 Rollei 的模型分別位於 `public/zuiko/`、`public/reiun/`、`public/phebe/` 和 `public/rollei/`，相關展示圖位於 `docs/`，不屬於原版 LangCore 素材。
 - 胸部物理改寫自 Peng Xiao 的 [Live2D Forge](https://github.com/pengx17/live2d-forge/blob/dbe5c02ea8b174c647b38ab6a19c6749e6760529/stage/k2d/engine.js#L657-L757)，沿用左右阻尼彈簧及局部衣物變形的做法。[原作者的 MIT 授權](public/live2d-forge-LICENSE.txt) 隨建置檔提供。

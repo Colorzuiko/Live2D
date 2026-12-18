@@ -73,20 +73,33 @@ export interface PartRect {
 }
 
 export interface StudioCharacter {
-  id: 'langcore' | 'zuiko' | 'reiun' | 'phebe' | 'phebe45';
+  id: 'langcore' | 'zuiko' | 'reiun' | 'phebe' | 'phebe45' | 'rollei' | 'rollei45';
   name: string;
   studioTitle: string;
   rigUrl: string;
 }
 
-export function isPhebe(id?: StudioCharacter['id']) {
-  return id === 'phebe' || id === 'phebe45';
+export const PORTRAIT_VIEWS = {
+  phebe: ['phebe', 'phebe45'],
+  rollei: ['rollei', 'rollei45'],
+} as const;
+
+export function portraitFamily(id?: StudioCharacter['id']) {
+  if (id === 'phebe' || id === 'phebe45') return 'phebe';
+  if (id === 'rollei' || id === 'rollei45') return 'rollei';
+  return undefined;
+}
+
+export function isPortrait(id?: StudioCharacter['id']) {
+  return portraitFamily(id) !== undefined;
 }
 
 export const STUDIO_CHARACTERS: StudioCharacter[] = [
   { id: 'zuiko', name: 'Zuiko', studioTitle: 'Zuiko Studio', rigUrl: './zuiko/rig.json' },
   { id: 'phebe', name: 'Phebe', studioTitle: 'Phebe Studio', rigUrl: './phebe/front.json' },
   { id: 'phebe45', name: 'Phebe 45° ←', studioTitle: 'Phebe 45°', rigUrl: './phebe/left.json' },
+  { id: 'rollei', name: 'Rollei', studioTitle: 'Rollei Studio', rigUrl: './rollei/front.json' },
+  { id: 'rollei45', name: 'Rollei 45° ←', studioTitle: 'Rollei 45°', rigUrl: './rollei/left.json' },
   { id: 'reiun', name: 'Reiun', studioTitle: 'Reiun Studio', rigUrl: './reiun/rig.json' },
   { id: 'langcore', name: '语核酱', studioTitle: '语核酱 Studio', rigUrl: './model/rig.json' },
 ];
@@ -106,9 +119,30 @@ export interface Live2DPartMeta {
   opacity: number;
   clipBy?: string;
   atlasGrid?: number;
+  hair?: { kind: 'back' | 'fringe' | 'lock' | 'ribbon' | 'wisp' | 'fine'; amplitude: number };
+}
+
+export interface PortraitExpression {
+  eye: string;
+  mouth: string;
+  incline: number;
+  lift: number;
+  uneven: number;
+  gazeX: number;
+  gazeY: number;
+  lipWidth: number;
+  lipTilt: number;
+  blush: number;
+  sweat: number;
+  wink: boolean;
+  blink: boolean;
+  star: boolean;
+  tears: boolean;
+  tone: 'blue' | 'shadow' | 'pale' | null;
 }
 
 export interface ExpressionAction {
+  pose?: PortraitExpression;
   id: string;
   name: string;
   nameZh: string;

@@ -15,6 +15,8 @@ export interface PerformanceFrame {
 export interface ExpressionPlayback {
   number: number;
   start: number;
+  sigh?: boolean;
+  blink?: boolean;
   previous?: number;
 }
 
@@ -25,6 +27,7 @@ export function expressionId(value: string | number) {
 
 declare global {
   interface Window {
+    rollei?: NonNullable<Window['reiun']>;
     phebe?: NonNullable<Window['reiun']>;
     reiun?: {
       list(): ExpressionAction[];
@@ -57,7 +60,7 @@ export function sampleAction(action: ExpressionPlayback, now: number, p: ParamVa
   const accent = Math.sin(Math.PI * ease(t / (duration * 2.7)));
   const flutter = shake.has(n) ? Math.sin(t * 34) * Math.exp(-1.8 * t) : 0;
   const laugh = [7, 29, 38, 47, 48].includes(n) ? Math.sin(t * 17) * Math.exp(-1.45 * t) : 0;
-  const sigh = n === 21 ? Math.sin(Math.PI * ease(t / 1.35)) : 0;
+  const sigh = (action.sigh ?? n === 21) ? Math.sin(Math.PI * ease(t / 1.35)) : 0;
   const cycle = repeat ? t % 4.2 : t;
   if (wink) {
     // Frame 0: both open. Frames 1–3: half, shut, half on her left only.
@@ -78,5 +81,5 @@ export function sampleAction(action: ExpressionPlayback, now: number, p: ParamVa
     mouth: 0.65 + 0.35 * strength + 0.17 * accent + 0.16 * laugh + 0.33 * sigh,
     tremble: flutter * 1.9,
   };
-  return { frame, allowBlink: !wink && !stillEyes.has(n) };
+  return { frame, allowBlink: action.blink ?? (!wink && !stillEyes.has(n)) };
 }

@@ -30,6 +30,14 @@ export function ExpressionPicker({ actions, selected, onSelect }: Props) {
     onSelect(id);
   };
 
+  // The catalog stays available during a view swap and clears between characters.
+  useEffect(() => {
+    if (!actions) {
+      setQuery('');
+      setBasic(false);
+    }
+  }, [actions]);
+
   useEffect(() => {
     if (!playing || !actions || !current || basic) {
       setPlaying(false);

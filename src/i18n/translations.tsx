@@ -290,6 +290,8 @@ const ZH_CN: TranslationDict = {
     smug: '得意坏笑',
   },
   charNames: {
+    rollei: { name: 'Rollei', studioTitle: 'Rollei Studio' },
+    rollei45: { name: 'Rollei 45° ←', studioTitle: 'Rollei 45°' },
     phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
     phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
@@ -471,6 +473,8 @@ const ZH_TW: TranslationDict = {
     smug: '得意壞笑',
   },
   charNames: {
+    rollei: { name: 'Rollei', studioTitle: 'Rollei Studio' },
+    rollei45: { name: 'Rollei 45° ←', studioTitle: 'Rollei 45°' },
     phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
     phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
@@ -652,6 +656,8 @@ const EN: TranslationDict = {
     smug: 'Smug',
   },
   charNames: {
+    rollei: { name: 'Rollei', studioTitle: 'Rollei Studio' },
+    rollei45: { name: 'Rollei 45° ←', studioTitle: 'Rollei 45°' },
     phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
     phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
@@ -833,6 +839,8 @@ const JA: TranslationDict = {
     smug: 'ドヤ顔',
   },
   charNames: {
+    rollei: { name: 'Rollei', studioTitle: 'Rollei Studio' },
+    rollei45: { name: 'Rollei 45° ←', studioTitle: 'Rollei 45°' },
     phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
     phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
@@ -1014,6 +1022,8 @@ const KO: TranslationDict = {
     smug: '능글미소',
   },
   charNames: {
+    rollei: { name: 'Rollei', studioTitle: 'Rollei Studio' },
+    rollei45: { name: 'Rollei 45° ←', studioTitle: 'Rollei 45°' },
     phebe: { name: 'Phebe', studioTitle: 'Phebe Studio' },
     phebe45: { name: 'Phebe 45° ←', studioTitle: 'Phebe 45°' },
     reiun: { name: 'Reiun', studioTitle: 'Reiun Studio' },
